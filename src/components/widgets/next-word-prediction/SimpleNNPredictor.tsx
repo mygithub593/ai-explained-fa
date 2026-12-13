@@ -369,7 +369,7 @@ export function SimpleNNPredictor() {
         description="یک شبکه عصبی واقعی برای پیش‌بینی واژه بعدی"
         onReset={resetState}
       >
-        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300">
           خطا در بارگذاری مدل: <span className="ltr-isolate font-mono" dir="ltr">{error}</span>
         </div>
       </WidgetContainer>
@@ -466,7 +466,7 @@ function ExploreTab({
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="متن انگلیسی وارد کنید (مثلاً once upon a)..."
-          className="ltr-isolate w-full rounded-lg border border-border bg-white px-3 py-2 font-mono text-sm text-foreground outline-none transition-colors placeholder:font-sans placeholder:text-muted/50 focus:border-accent focus:ring-1 focus:ring-accent/30"
+          className="ltr-isolate w-full rounded-lg border border-border bg-widget-bg px-3 py-2 font-mono text-sm text-foreground outline-none transition-colors placeholder:font-sans placeholder:text-muted/50 focus:border-accent focus:ring-1 focus:ring-accent/30"
         />
       </div>
 
@@ -592,12 +592,12 @@ function GenerateTab({
           onChange={(e) => setPrompt(e.target.value)}
           disabled={generating}
           placeholder="عبارت شروع انگلیسی وارد کنید..."
-          className="ltr-isolate flex-1 rounded-lg border border-border bg-white px-3 py-2 font-mono text-sm text-foreground outline-none transition-colors placeholder:font-sans placeholder:text-muted/50 focus:border-accent focus:ring-1 focus:ring-accent/30 disabled:opacity-50"
+          className="ltr-isolate flex-1 rounded-lg border border-border bg-widget-bg px-3 py-2 font-mono text-sm text-foreground outline-none transition-colors placeholder:font-sans placeholder:text-muted/50 focus:border-accent focus:ring-1 focus:ring-accent/30 disabled:opacity-50"
         />
         {generating ? (
           <button
             onClick={onStop}
-            className="rounded-lg bg-red-100 px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-200"
+            className="rounded-lg bg-red-100 dark:bg-red-950/60 px-4 py-2 text-sm font-medium text-red-700 dark:text-red-300 transition-colors hover:bg-red-200"
           >
             توقف
           </button>

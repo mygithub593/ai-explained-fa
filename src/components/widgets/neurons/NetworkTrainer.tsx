@@ -270,7 +270,7 @@ function NetworkDiagram({ layers, neurons }: { layers: number; neurons: number }
                   y1={from.y}
                   x2={to.x}
                   y2={to.y}
-                  stroke="#d1d5db"
+                  stroke="var(--color-border)"
                   strokeWidth={0.5}
                 />
               ))

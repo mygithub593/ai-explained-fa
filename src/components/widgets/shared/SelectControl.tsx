@@ -19,7 +19,7 @@ export function SelectControl({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="rounded-md border border-border bg-white px-2.5 py-1 text-xs font-medium text-foreground outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent/30"
+        className="rounded-md border border-border bg-widget-bg px-2.5 py-1 text-xs font-medium text-foreground outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent/30"
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>

@@ -42,7 +42,7 @@ export function EnergyAndWater() {
             onClick={() => setView(v)}
             aria-pressed={view === v}
             className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-              view === v ? "bg-white text-foreground shadow-sm" : "text-muted hover:text-foreground"
+              view === v ? "bg-widget-bg text-foreground shadow-sm" : "text-muted hover:text-foreground"
             }`}
           >
             {viewLabel(resource, v)}

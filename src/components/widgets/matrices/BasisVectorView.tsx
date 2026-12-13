@@ -198,7 +198,7 @@ export function BasisVectorView() {
             y1={y1}
             x2={x2}
             y2={y2}
-            stroke="#64748b"
+            stroke="var(--color-muted)"
             strokeWidth={1.5}
             opacity={0.5}
           />
@@ -302,7 +302,7 @@ export function BasisVectorView() {
               y1={vy1}
               x2={vx2}
               y2={vy2}
-              stroke="#6b7280"
+              stroke="var(--color-muted)"
               strokeWidth={k === 0 ? 1.5 : 0.5}
             />
             <line
@@ -310,7 +310,7 @@ export function BasisVectorView() {
               y1={hy1}
               x2={hx2}
               y2={hy2}
-              stroke="#6b7280"
+              stroke="var(--color-muted)"
               strokeWidth={k === 0 ? 1.5 : 0.5}
             />
           </g>
@@ -368,7 +368,7 @@ export function BasisVectorView() {
               </g>
 
               {renderShape(currentShape.points, currentShape.edges)}
-              <circle cx={CX} cy={CY} r={2.5} fill="#1a1a2e" />
+              <circle cx={CX} cy={CY} r={2.5} fill="var(--color-foreground)" />
             </svg>
           </div>
         </div>
@@ -392,7 +392,7 @@ export function BasisVectorView() {
               <g clipPath="url(#bv-right-clip)">{renderRightGrid()}</g>
 
               {renderShape(transformedPoints, currentShape.edges)}
-              <circle cx={CX} cy={CY} r={2.5} fill="#1a1a2e" />
+              <circle cx={CX} cy={CY} r={2.5} fill="var(--color-foreground)" />
             </svg>
           </div>
         </div>

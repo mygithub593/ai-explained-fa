@@ -242,7 +242,7 @@ function GateBlock({ x, y, w, h, gates }: { x: number; y: number; w: number; h: 
   const cellH = (h - 8) / rows;
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx={5} fill="white" stroke="#9ca3af" strokeWidth={1.5} />
+      <rect x={x} y={y} width={w} height={h} rx={5} fill="white" stroke="var(--color-muted)" strokeWidth={1.5} />
       {Array.from({ length: gates }, (_, i) => (
         <rect
           key={i}
@@ -271,9 +271,9 @@ function EightDigitAdder({ fontSize }: { fontSize: FontSize }) {
         const x = startX + i * (blockW + gap);
         return (
           <g key={i}>
-            <line x1={x + blockW / 2 - 8} y1={50} x2={x + blockW / 2 - 8} y2={y} stroke="#9ca3af" strokeWidth={1.5} />
-            <line x1={x + blockW / 2 + 8} y1={50} x2={x + blockW / 2 + 8} y2={y} stroke="#9ca3af" strokeWidth={1.5} />
-            <line x1={x + blockW / 2} y1={y + 50} x2={x + blockW / 2} y2={y + 85} stroke="#9ca3af" strokeWidth={1.5} />
+            <line x1={x + blockW / 2 - 8} y1={50} x2={x + blockW / 2 - 8} y2={y} stroke="var(--color-muted)" strokeWidth={1.5} />
+            <line x1={x + blockW / 2 + 8} y1={50} x2={x + blockW / 2 + 8} y2={y} stroke="var(--color-muted)" strokeWidth={1.5} />
+            <line x1={x + blockW / 2} y1={y + 50} x2={x + blockW / 2} y2={y + 85} stroke="var(--color-muted)" strokeWidth={1.5} />
             {i < 7 && (
               <line x1={x + blockW + gap} y1={y + 25} x2={x + blockW} y2={y + 25} stroke="#f59e0b" strokeWidth={1.5} />
             )}
@@ -441,10 +441,10 @@ function GateScale({ gates, fontSize, svgRef }: { gates: number; fontSize: FontS
   const toX = (n: number) => left + (Math.log10(n) / SCALE_MAX_POWER) * (right - left);
   return (
     <svg ref={svgRef} viewBox={`0 0 ${W} 60`} className="ltr-isolate mt-3 w-full" aria-label={`حدود ${gates.toLocaleString()} گیت در مقیاس ۱ تا ۱۰ میلیارد`}>
-      <line x1={left} y1={24} x2={right} y2={24} stroke="#d1d5db" strokeWidth={4} strokeLinecap="round" />
+      <line x1={left} y1={24} x2={right} y2={24} stroke="var(--color-border)" strokeWidth={4} strokeLinecap="round" />
       <line x1={left} y1={24} x2={toX(gates)} y2={24} stroke="#f59e0b" strokeWidth={4} strokeLinecap="round" />
       {STAGES.map((s) => (
-        <circle key={s.id} cx={toX(s.gates)} cy={24} r={3} fill="#9ca3af" />
+        <circle key={s.id} cx={toX(s.gates)} cy={24} r={3} fill="var(--color-muted)" />
       ))}
       <circle cx={toX(gates)} cy={24} r={8} fill="#f59e0b" stroke="white" strokeWidth={2} />
       {SCALE_TICKS.map((t) => (

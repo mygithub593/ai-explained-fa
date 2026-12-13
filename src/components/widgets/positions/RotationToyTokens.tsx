@@ -310,7 +310,7 @@ export function RotationToyTokens() {
     >
       <div className="flex flex-col gap-5">
         {/* Rotation speed slider */}
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-900 dark:bg-amber-950/30">
+        <div className="rounded-lg border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/40 px-4 py-3 dark:border-amber-900 dark:bg-amber-950/30">
           <div className="mb-1 text-xs font-bold text-amber-700 dark:text-amber-400">
             سرعت چرخش (درجه به ازای هر جایگاه)
           </div>

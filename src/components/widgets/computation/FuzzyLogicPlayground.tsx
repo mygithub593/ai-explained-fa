@@ -53,7 +53,7 @@ function ChallengeCard({
       className={`rounded-lg border p-2.5 text-xs ${
         solved
           ? "border-success/30 bg-success/5"
-          : "border-border bg-white"
+          : "border-border bg-widget-bg"
       }`}
     >
       <div className="flex items-center gap-2">

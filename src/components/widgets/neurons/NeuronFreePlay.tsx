@@ -429,7 +429,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
               className={`cursor-pointer rounded-lg border-2 px-5 py-2.5 text-sm font-bold transition-colors ${
                 preset.name === activeGateName
                   ? "border-accent bg-accent text-white shadow-md"
-                  : "border-border bg-white text-foreground hover:border-accent hover:text-accent"
+                  : "border-border bg-widget-bg text-foreground hover:border-accent hover:text-accent"
               }`}
             >
               {preset.name}
@@ -454,7 +454,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
             markerHeight="5"
             orient="auto-start-reverse"
           >
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af" />
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-muted)" />
           </marker>
         </defs>
 
@@ -626,7 +626,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
               y1={waY}
               x2={waX}
               y2={waY + 4}
-              stroke="#9ca3af"
+              stroke="var(--color-muted)"
               strokeWidth="0.8"
               strokeDasharray="2,2"
             />
@@ -694,7 +694,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
                   y1={wbY}
                   x2={wbX}
                   y2={wbY + 4}
-                  stroke="#9ca3af"
+                  stroke="var(--color-muted)"
                   strokeWidth="0.8"
                   strokeDasharray="2,2"
                 />
@@ -771,7 +771,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
               y1={SUM_Y + 40}
               x2={SUM_X}
               y2={SUM_Y + 28}
-              stroke="#9ca3af"
+              stroke="var(--color-muted)"
               strokeWidth="1"
               strokeDasharray="3,2"
               markerEnd="url(#nfp-arrow)"
@@ -819,7 +819,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
           y1={SUM_Y}
           x2={ACT_X - ACT_W / 2 - 4}
           y2={ACT_Y}
-          stroke="#9ca3af"
+          stroke="var(--color-muted)"
           strokeWidth="1.5"
           markerEnd="url(#nfp-arrow)"
         />
@@ -892,7 +892,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
           y1={ACT_Y}
           x2={OUT_X - 26}
           y2={OUT_Y}
-          stroke="#9ca3af"
+          stroke="var(--color-muted)"
           strokeWidth="1.5"
           markerEnd="url(#nfp-arrow)"
         />

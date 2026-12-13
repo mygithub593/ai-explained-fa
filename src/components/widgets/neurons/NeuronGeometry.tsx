@@ -418,7 +418,7 @@ export function NeuronGeometry() {
       >
         <defs>
           <marker id="ng-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af" />
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-muted)" />
           </marker>
         </defs>
 
@@ -441,16 +441,16 @@ export function NeuronGeometry() {
         </text>
 
         {/* === ARROW A → SUM === */}
-        <line x1={aStart.x} y1={aStart.y} x2={aEnd.x} y2={aEnd.y} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#ng-arrow)" />
-        <line x1={waX} y1={waY} x2={waX} y2={waY + 4} stroke="#9ca3af" strokeWidth="0.8" strokeDasharray="2,2" />
+        <line x1={aStart.x} y1={aStart.y} x2={aEnd.x} y2={aEnd.y} stroke="var(--color-muted)" strokeWidth="1.5" markerEnd="url(#ng-arrow)" />
+        <line x1={waX} y1={waY} x2={waX} y2={waY + 4} stroke="var(--color-muted)" strokeWidth="0.8" strokeDasharray="2,2" />
         <MiniSlider x={waX} y={waY + 4} value={w1} min={-15} max={15} step={0.1} onChange={setW1} label="Weight" interpret={interpretWeight} width={90} />
         <text x={230} y={aStart.y + 0.82 * (aEnd.y - aStart.y) - 8} textAnchor="middle" className="fill-muted text-[9px] font-mono pointer-events-none select-none">
           = {prodA.toFixed(1)}
         </text>
 
         {/* === ARROW B → SUM === */}
-        <line x1={bStart.x} y1={bStart.y} x2={bEnd.x} y2={bEnd.y} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#ng-arrow)" />
-        <line x1={wbX} y1={wbY} x2={wbX} y2={wbY + 4} stroke="#9ca3af" strokeWidth="0.8" strokeDasharray="2,2" />
+        <line x1={bStart.x} y1={bStart.y} x2={bEnd.x} y2={bEnd.y} stroke="var(--color-muted)" strokeWidth="1.5" markerEnd="url(#ng-arrow)" />
+        <line x1={wbX} y1={wbY} x2={wbX} y2={wbY + 4} stroke="var(--color-muted)" strokeWidth="0.8" strokeDasharray="2,2" />
         <MiniSlider x={wbX} y={wbY + 4} value={w2} min={-15} max={15} step={0.1} onChange={setW2} label="Weight" interpret={interpretWeight} width={90} />
         <text x={230} y={bStart.y + 0.82 * (bEnd.y - bStart.y) + 14} textAnchor="middle" className="fill-muted text-[9px] font-mono pointer-events-none select-none">
           = {prodB.toFixed(1)}
@@ -466,11 +466,11 @@ export function NeuronGeometry() {
         </text>
 
         {/* === BIAS === */}
-        <line x1={SUMX} y1={SUMY + 40} x2={SUMX} y2={SUMY + 28} stroke="#9ca3af" strokeWidth="1" strokeDasharray="3,2" markerEnd="url(#ng-arrow)" />
+        <line x1={SUMX} y1={SUMY + 40} x2={SUMX} y2={SUMY + 28} stroke="var(--color-muted)" strokeWidth="1" strokeDasharray="3,2" markerEnd="url(#ng-arrow)" />
         <MiniSlider x={SUMX} y={SUMY + 40} value={bias} min={-20} max={20} step={0.1} onChange={setBias} label="Bias" interpret={interpretBias} width={90} />
 
         {/* === SUM → ACTIVATION === */}
-        <line x1={SUMX + 28} y1={SUMY} x2={ACTX - ACTW / 2 - 4} y2={ACTY} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#ng-arrow)" />
+        <line x1={SUMX + 28} y1={SUMY} x2={ACTX - ACTW / 2 - 4} y2={ACTY} stroke="var(--color-muted)" strokeWidth="1.5" markerEnd="url(#ng-arrow)" />
 
         {/* === ACTIVATION FUNCTION BOX === */}
         <rect x={ACTX - ACTW / 2} y={ACTY - ACTH / 2} width={ACTW} height={ACTH} rx={10} fill="#f0fdf4" stroke="#10b981" strokeWidth="2" />
@@ -484,7 +484,7 @@ export function NeuronGeometry() {
         <circle cx={opSx} cy={opSy} r={5} fill="#f59e0b" stroke="white" strokeWidth="1.5" />
 
         {/* === ACTIVATION → OUTPUT === */}
-        <line x1={ACTX + ACTW / 2 + 2} y1={ACTY} x2={OUTX - 26} y2={OUTY} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#ng-arrow)" />
+        <line x1={ACTX + ACTW / 2 + 2} y1={ACTY} x2={OUTX - 26} y2={OUTY} stroke="var(--color-muted)" strokeWidth="1.5" markerEnd="url(#ng-arrow)" />
 
         {/* === OUTPUT NODE === */}
         <text x={OUTX} y={OUTY - 30} textAnchor="middle" className="fill-foreground text-[12px] font-bold pointer-events-none select-none">

@@ -137,7 +137,7 @@ export function DimensionProjection() {
                     y1={hy1}
                     x2={hx2}
                     y2={hy2}
-                    stroke="#6b7280"
+                    stroke="var(--color-muted)"
                     strokeWidth={i === 0 ? 2 : 0.5}
                   />
                   <line
@@ -145,7 +145,7 @@ export function DimensionProjection() {
                     y1={vy1}
                     x2={vx2}
                     y2={vy2}
-                    stroke="#6b7280"
+                    stroke="var(--color-muted)"
                     strokeWidth={i === 0 ? 2 : 0.5}
                   />
                 </g>
@@ -159,7 +159,7 @@ export function DimensionProjection() {
             y1={ly1}
             x2={lx2}
             y2={ly2}
-            stroke="#6b7280"
+            stroke="var(--color-muted)"
             strokeWidth={2.5}
             opacity={0.4}
           />
@@ -174,7 +174,7 @@ export function DimensionProjection() {
               refY="3"
               orient="auto"
             >
-              <polygon points="0,0 8,3 0,6" fill="#6b7280" />
+              <polygon points="0,0 8,3 0,6" fill="var(--color-muted)" />
             </marker>
           </defs>
           {(() => {
@@ -186,7 +186,7 @@ export function DimensionProjection() {
                 y1={ay}
                 x2={bx}
                 y2={by}
-                stroke="#6b7280"
+                stroke="var(--color-muted)"
                 strokeWidth={2}
                 opacity={0.5}
                 markerEnd="url(#dp-dir-arrow)"
@@ -198,7 +198,7 @@ export function DimensionProjection() {
           <polygon
             points={points.map((p) => toSVG(p.x, p.y).join(",")).join(" ")}
             fill="rgba(107, 114, 128, 0.08)"
-            stroke="#6b7280"
+            stroke="var(--color-muted)"
             strokeWidth={1}
             opacity={0.5}
           />
@@ -245,7 +245,7 @@ export function DimensionProjection() {
             y1={NL_Y - 18}
             x2={NL_X2 + 10}
             y2={NL_Y - 18}
-            stroke="#e5e7eb"
+            stroke="var(--color-border)"
             strokeWidth={0.5}
           />
 
@@ -255,7 +255,7 @@ export function DimensionProjection() {
             y1={NL_Y}
             x2={NL_X2}
             y2={NL_Y}
-            stroke="#6b7280"
+            stroke="var(--color-muted)"
             strokeWidth={1.5}
           />
           {/* Tick marks */}
@@ -268,7 +268,7 @@ export function DimensionProjection() {
                   y1={NL_Y - 4}
                   x2={tx}
                   y2={NL_Y + 4}
-                  stroke="#6b7280"
+                  stroke="var(--color-muted)"
                   strokeWidth={1}
                 />
                 <text
@@ -276,7 +276,7 @@ export function DimensionProjection() {
                   y={NL_Y + 14}
                   textAnchor="middle"
                   fontSize={fontSize(9)}
-                  fill="#6b7280"
+                  fill="var(--color-muted)"
                 >
                   {v}
                 </text>
@@ -314,7 +314,7 @@ export function DimensionProjection() {
             y={NL_Y + 26}
             textAnchor="middle"
             fontSize={fontSize(10)}
-            fill="#9ca3af"
+            fill="var(--color-muted)"
           >
             خروجی یک‌بعدی
           </text>

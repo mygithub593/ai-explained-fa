@@ -123,13 +123,13 @@ function IncidentDiagram({ stage }: { stage: number }) {
   return (
     <div className="ltr-isolate" dir="ltr">
       <svg viewBox="0 0 640 290" className="w-full" role="img" aria-label={`نمودار حادثه در مرحله «${STAGES[stage].label}»`}>
-        <rect x={10} y={30} width={240} height={240} rx={10} fill="#f9fafb" stroke="#d1d5db" strokeDasharray={outside ? "5 4" : undefined} />
-        <text x={130} y={22} fontSize={12} textAnchor="middle" fill="#374151" fontWeight={600}>کانتینرهای آزمون OpenAI</text>
+        <rect x={10} y={30} width={240} height={240} rx={10} fill="var(--color-surface)" stroke="var(--color-border)" strokeDasharray={outside ? "5 4" : undefined} />
+        <text x={130} y={22} fontSize={12} textAnchor="middle" fill="var(--color-foreground)" fontWeight={600}>کانتینرهای آزمون OpenAI</text>
         {agents}
 
         <rect x={SERVER.x} y={SERVER.y} width={SERVER.w} height={SERVER.h} rx={8} fill={talking ? "#dbeafe" : "#f3f4f6"} stroke={talking ? "#2a78d6" : "#d1d5db"} />
-        <text x={SERVER.x + SERVER.w / 2} y={SERVER.y + 21} fontSize={11} textAnchor="middle" fill="#374151">سرور مشترک</text>
-        <text x={SERVER.x + SERVER.w / 2} y={SERVER.y + 37} fontSize={10} textAnchor="middle" fill="#6b7280">
+        <text x={SERVER.x + SERVER.w / 2} y={SERVER.y + 21} fontSize={11} textAnchor="middle" fill="var(--color-foreground)">سرور مشترک</text>
+        <text x={SERVER.x + SERVER.w / 2} y={SERVER.y + 37} fontSize={10} textAnchor="middle" fill="var(--color-muted)">
           {talking ? "به‌عنوان تابلوی پیام" : "برای دانلود نرم‌افزار"}
         </text>
 
@@ -143,7 +143,7 @@ function IncidentDiagram({ stage }: { stage: number }) {
         )}
 
         <rect x={HF.x} y={HF.y} width={HF.w} height={HF.h} rx={10} fill={attacking ? "#fef2f2" : "#f9fafb"} stroke={attacking ? "#e34948" : "#d1d5db"} />
-        <text x={HF.x + HF.w / 2} y={HF.y - 8} fontSize={12} textAnchor="middle" fill="#374151" fontWeight={600}>Hugging Face</text>
+        <text x={HF.x + HF.w / 2} y={HF.y - 8} fontSize={12} textAnchor="middle" fill="var(--color-foreground)" fontWeight={600}>Hugging Face</text>
         {[0, 1, 2, 3].map((i) => (
           <rect key={i} x={HF.x + 20} y={HF.y + 20 + i * 46} width={HF.w - 40} height={30} rx={5} fill={attacking ? "#e34948" : "#e5e7eb"} fillOpacity={attacking ? 0.75 - i * 0.12 : 1} />
         ))}
@@ -152,8 +152,8 @@ function IncidentDiagram({ stage }: { stage: number }) {
         )}
         {caught && (
           <g>
-            <rect x={HF.x + HF.w / 2 - 42} y={HF.y + HF.h / 2 - 14} width={84} height={28} rx={6} fill="white" stroke="#111827" />
-            <text x={HF.x + HF.w / 2} y={HF.y + HF.h / 2 + 5} fontSize={12} textAnchor="middle" fill="#111827" fontWeight={600}>مسدود شد</text>
+            <rect x={HF.x + HF.w / 2 - 42} y={HF.y + HF.h / 2 - 14} width={84} height={28} rx={6} fill="white" stroke="var(--color-foreground)" />
+            <text x={HF.x + HF.w / 2} y={HF.y + HF.h / 2 + 5} fontSize={12} textAnchor="middle" fill="var(--color-foreground)" fontWeight={600}>مسدود شد</text>
           </g>
         )}
 

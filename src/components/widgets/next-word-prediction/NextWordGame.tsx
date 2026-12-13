@@ -185,7 +185,7 @@ export function NextWordGame() {
                 onChange={(e) => setGuess(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="حدس خود را بنویسید..."
-                className="flex-1 rounded-md border border-border bg-white px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent/30"
+                className="flex-1 rounded-md border border-border bg-widget-bg px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent/30"
                 autoFocus
               />
               <button
@@ -200,7 +200,7 @@ export function NextWordGame() {
             <div className="space-y-3">
               {/* Result */}
               {isCorrect ? (
-                <div className="flex items-center gap-2 rounded-md bg-green-50 px-3 py-2 text-sm font-medium text-green-700">
+                <div className="flex items-center gap-2 rounded-md bg-green-50 dark:bg-green-950/40 px-3 py-2 text-sm font-medium text-green-700 dark:text-green-300">
                   <span className="text-lg">&#10003;</span> عالی! «{guess.trim()}» پیش‌بینی خیلی خوبی است.
                 </div>
               ) : (

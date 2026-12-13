@@ -316,7 +316,7 @@ export function ActivationFunctionExplorer() {
                 y1={curveData.zeroY}
                 x2={SVG_W - CURVE_PAD_R}
                 y2={curveData.zeroY}
-                stroke="#e5e7eb"
+                stroke="var(--color-border)"
                 strokeWidth="1"
               />
               {/* Function */}

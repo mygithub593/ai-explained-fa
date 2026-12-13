@@ -56,7 +56,7 @@ export function Transform1D() {
             y1={Y_IN}
             x2={lineEnd}
             y2={Y_IN}
-            stroke="#d1d5db"
+            stroke="var(--color-border)"
             strokeWidth={1.5}
           />
           <text
@@ -64,7 +64,7 @@ export function Transform1D() {
             y={Y_IN + 4}
             textAnchor={squeezed ? "end" : "start"}
             fontSize={fontSize(11)}
-            fill="#6b7280"
+            fill="var(--color-muted)"
             fontWeight="600"
           >
             ورودی
@@ -79,7 +79,7 @@ export function Transform1D() {
                   y1={Y_IN - 4}
                   x2={toX(v)}
                   y2={Y_IN + 4}
-                  stroke="#9ca3af"
+                  stroke="var(--color-muted)"
                   strokeWidth={1}
                 />
                 <text
@@ -87,7 +87,7 @@ export function Transform1D() {
                   y={Y_IN - 10}
                   textAnchor="middle"
                   fontSize={fontSize(10)}
-                  fill="#9ca3af"
+                  fill="var(--color-muted)"
                 >
                   {v}
                 </text>
@@ -101,7 +101,7 @@ export function Transform1D() {
             y1={Y_OUT}
             x2={lineEnd}
             y2={Y_OUT}
-            stroke="#d1d5db"
+            stroke="var(--color-border)"
             strokeWidth={1.5}
           />
           <text
@@ -109,7 +109,7 @@ export function Transform1D() {
             y={Y_OUT + 4}
             textAnchor={squeezed ? "end" : "start"}
             fontSize={fontSize(11)}
-            fill="#6b7280"
+            fill="var(--color-muted)"
             fontWeight="600"
           >
             خروجی
@@ -124,7 +124,7 @@ export function Transform1D() {
                   y1={Y_OUT - 4}
                   x2={toX(v)}
                   y2={Y_OUT + 4}
-                  stroke="#9ca3af"
+                  stroke="var(--color-muted)"
                   strokeWidth={1}
                 />
                 <text
@@ -132,7 +132,7 @@ export function Transform1D() {
                   y={Y_OUT + 6 + 10 * ts}
                   textAnchor="middle"
                   fontSize={fontSize(10)}
-                  fill="#9ca3af"
+                  fill="var(--color-muted)"
                 >
                   {v}
                 </text>
@@ -145,16 +145,16 @@ export function Transform1D() {
             cx={toX(0)}
             cy={Y_IN}
             r={3}
-            fill="#9ca3af"
-            stroke="#6b7280"
+            fill="var(--color-muted)"
+            stroke="var(--color-muted)"
             strokeWidth={1}
           />
           <circle
             cx={toX(0)}
             cy={Y_OUT}
             r={3}
-            fill="#9ca3af"
-            stroke="#6b7280"
+            fill="var(--color-muted)"
+            stroke="var(--color-muted)"
             strokeWidth={1}
           />
 
@@ -196,7 +196,7 @@ export function Transform1D() {
             y={eqY}
             textAnchor="middle"
             fontSize={fontSize(13)}
-            fill="#6b7280"
+            fill="var(--color-muted)"
             fontFamily="var(--font-mono)"
           >
             y = {scalar.toFixed(1)} × x

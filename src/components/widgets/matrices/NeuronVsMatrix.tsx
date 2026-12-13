@@ -150,7 +150,7 @@ export function NeuronVsMatrix() {
                 cy={45}
                 r={22}
                 fill="white"
-                stroke="#6b7280"
+                stroke="var(--color-muted)"
                 strokeWidth={1.5}
               />
               <text
@@ -158,7 +158,7 @@ export function NeuronVsMatrix() {
                 y={41}
                 textAnchor="middle"
                 fontSize={neuronFontSize(10)}
-                fill="#1a1a2e"
+                fill="var(--color-foreground)"
               >
                 ورودی
               </text>
@@ -167,7 +167,7 @@ export function NeuronVsMatrix() {
                 y={54}
                 textAnchor="middle"
                 fontSize={neuronFontSize(10)}
-                fill="#1a1a2e"
+                fill="var(--color-foreground)"
               >
                 ۱
               </text>
@@ -177,7 +177,7 @@ export function NeuronVsMatrix() {
                 cy={110}
                 r={22}
                 fill="white"
-                stroke="#6b7280"
+                stroke="var(--color-muted)"
                 strokeWidth={1.5}
               />
               <text
@@ -185,7 +185,7 @@ export function NeuronVsMatrix() {
                 y={106}
                 textAnchor="middle"
                 fontSize={neuronFontSize(10)}
-                fill="#1a1a2e"
+                fill="var(--color-foreground)"
               >
                 ورودی
               </text>
@@ -194,7 +194,7 @@ export function NeuronVsMatrix() {
                 y={119}
                 textAnchor="middle"
                 fontSize={neuronFontSize(10)}
-                fill="#1a1a2e"
+                fill="var(--color-foreground)"
               >
                 ۲
               </text>
@@ -205,7 +205,7 @@ export function NeuronVsMatrix() {
                 cy={45}
                 r={22}
                 fill="white"
-                stroke="#6b7280"
+                stroke="var(--color-muted)"
                 strokeWidth={1.5}
               />
               <text
@@ -213,7 +213,7 @@ export function NeuronVsMatrix() {
                 y={41}
                 textAnchor="middle"
                 fontSize={neuronFontSize(10)}
-                fill="#1a1a2e"
+                fill="var(--color-foreground)"
               >
                 خروجی
               </text>
@@ -222,7 +222,7 @@ export function NeuronVsMatrix() {
                 y={54}
                 textAnchor="middle"
                 fontSize={neuronFontSize(10)}
-                fill="#1a1a2e"
+                fill="var(--color-foreground)"
               >
                 ۱
               </text>
@@ -232,7 +232,7 @@ export function NeuronVsMatrix() {
                 cy={110}
                 r={22}
                 fill="white"
-                stroke="#6b7280"
+                stroke="var(--color-muted)"
                 strokeWidth={1.5}
               />
               <text
@@ -240,7 +240,7 @@ export function NeuronVsMatrix() {
                 y={106}
                 textAnchor="middle"
                 fontSize={neuronFontSize(10)}
-                fill="#1a1a2e"
+                fill="var(--color-foreground)"
               >
                 خروجی
               </text>
@@ -249,7 +249,7 @@ export function NeuronVsMatrix() {
                 y={119}
                 textAnchor="middle"
                 fontSize={neuronFontSize(10)}
-                fill="#1a1a2e"
+                fill="var(--color-foreground)"
               >
                 ۲
               </text>
@@ -446,7 +446,7 @@ export function NeuronVsMatrix() {
                       y1={hy1}
                       x2={hx2}
                       y2={hy2}
-                      stroke="#6b7280"
+                      stroke="var(--color-muted)"
                       strokeWidth={i === 0 ? 1.5 : 0.5}
                     />
                     <line
@@ -454,7 +454,7 @@ export function NeuronVsMatrix() {
                       y1={vy1}
                       x2={vx2}
                       y2={vy2}
-                      stroke="#6b7280"
+                      stroke="var(--color-muted)"
                       strokeWidth={i === 0 ? 1.5 : 0.5}
                     />
                   </g>
@@ -484,7 +484,7 @@ export function NeuronVsMatrix() {
                 gridToSVG(p.x, p.y).join(",")
               ).join(" ")}
               fill="rgba(107, 114, 128, 0.08)"
-              stroke="#6b7280"
+              stroke="var(--color-muted)"
               strokeWidth={1}
               opacity={0.4}
             />

@@ -18,7 +18,7 @@ export function ToggleControl({ label, checked, onChange }: ToggleControlProps) 
         }`}
       >
         <span
-          className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow-sm transition-transform ${
+          className={`inline-block h-3.5 w-3.5 rounded-full bg-widget-bg shadow-sm transition-transform ${
             checked ? "translate-x-4.5" : "translate-x-0.5"
           }`}
         />

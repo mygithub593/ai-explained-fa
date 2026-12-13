@@ -54,7 +54,7 @@ export function DetailCard({
         </div>
 
         {previousRep && (
-          <div className="mb-3 rounded border-s-4 border-amber-400 bg-amber-50 px-3 py-2 dark:bg-amber-900/20">
+          <div className="mb-3 rounded border-s-4 border-amber-400 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 dark:bg-amber-900/20">
             <div className="text-xs font-medium text-amber-900 dark:text-amber-300">
               بازنماییِ قبلی
             </div>
@@ -63,7 +63,7 @@ export function DetailCard({
         )}
 
         {outputRep && (
-          <div className="rounded border-s-4 border-green-500 bg-green-50 px-3 py-2 dark:bg-green-900/20">
+          <div className="rounded border-s-4 border-green-500 bg-green-50 dark:bg-green-950/40 px-3 py-2 dark:bg-green-900/20">
             <div className="text-xs font-medium text-green-900 dark:text-green-300">
               بازنماییِ جدید
             </div>
@@ -84,7 +84,7 @@ export function DetailCard({
           Read from previousRep (the focal token's actual rep at the prior layer)
           rather than card.inputRep, so the displayed text always matches the
           source of truth in the data file. */}
-      <div className="mb-3 rounded border-s-4 border-amber-400 bg-amber-50 px-3 py-2 dark:bg-amber-900/20">
+      <div className="mb-3 rounded border-s-4 border-amber-400 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 dark:bg-amber-900/20">
         <div className="text-xs font-medium text-amber-900 dark:text-amber-300">
           بازنماییِ قبلی
         </div>
@@ -93,7 +93,7 @@ export function DetailCard({
 
       {/* Output rep */}
       {outputRep && (
-        <div className="mb-3 rounded border-s-4 border-green-500 bg-green-50 px-3 py-2 dark:bg-green-900/20">
+        <div className="mb-3 rounded border-s-4 border-green-500 bg-green-50 dark:bg-green-950/40 px-3 py-2 dark:bg-green-900/20">
           <div className="text-xs font-medium text-green-900 dark:text-green-300">
             بازنماییِ جدید
           </div>
@@ -107,7 +107,7 @@ export function DetailCard({
           <div className="text-xs font-medium text-muted">
             به دنبال
           </div>
-          <div className="rounded bg-blue-50 px-2 py-1 dark:bg-blue-900/30">
+          <div className="rounded bg-blue-50 dark:bg-blue-950/40 px-2 py-1 dark:bg-blue-900/30">
             {card.query}
           </div>
         </div>
@@ -117,7 +117,7 @@ export function DetailCard({
             <div className="text-xs font-medium text-muted">
               به دنبال
             </div>
-            <div className="rounded bg-blue-50 px-2 py-1 dark:bg-blue-900/30">
+            <div className="rounded bg-blue-50 dark:bg-blue-950/40 px-2 py-1 dark:bg-blue-900/30">
               هر چیزی
             </div>
           </div>
@@ -125,7 +125,7 @@ export function DetailCard({
             <div className="text-xs font-medium text-muted">
               سوگیریِ جایگاهی
             </div>
-            <div className="rounded bg-blue-50 px-2 py-1 dark:bg-blue-900/30">
+            <div className="rounded bg-blue-50 dark:bg-blue-950/40 px-2 py-1 dark:bg-blue-900/30">
               خیلی نزدیک
             </div>
           </div>
@@ -149,12 +149,12 @@ export function DetailCard({
                     <span className="font-medium text-accent">{toPersianDigits(Math.round(pull.weight * 100))}٪</span>
                   </div>
                   {card.kind === "content" && (
-                    <div className="mt-1 rounded bg-green-50 px-2 py-0.5 dark:bg-green-900/30">
+                    <div className="mt-1 rounded bg-green-50 dark:bg-green-950/40 px-2 py-0.5 dark:bg-green-900/30">
                       <span className="text-[11px] font-medium text-muted">کلید: </span>
                       {pull.key}
                     </div>
                   )}
-                  <div className="mt-1 rounded bg-yellow-50 px-2 py-0.5 dark:bg-yellow-900/30">
+                  <div className="mt-1 rounded bg-yellow-50 dark:bg-yellow-950/40 px-2 py-0.5 dark:bg-yellow-900/30">
                     <span className="text-[11px] font-medium text-muted">مقدار: </span>
                     {pull.value}
                   </div>
@@ -180,7 +180,7 @@ export function DetailCard({
                         <span className="ltr-isolate inline-block">{from.token}</span>
                       </td>
                       {card.kind === "content" ? (
-                        <td className="border-y border-border bg-green-50 px-2 py-1 dark:bg-green-900/30">
+                        <td className="border-y border-border bg-green-50 dark:bg-green-950/40 px-2 py-1 dark:bg-green-900/30">
                           {pull.key}
                         </td>
                       ) : (
@@ -188,7 +188,7 @@ export function DetailCard({
                           -
                         </td>
                       )}
-                      <td className="border-y border-border bg-yellow-50 px-2 py-1 dark:bg-yellow-900/30">
+                      <td className="border-y border-border bg-yellow-50 dark:bg-yellow-950/40 px-2 py-1 dark:bg-yellow-900/30">
                         {pull.value}
                       </td>
                       <td className="rounded-e border-y border-e border-border bg-surface px-2 py-1 text-end font-medium text-accent">

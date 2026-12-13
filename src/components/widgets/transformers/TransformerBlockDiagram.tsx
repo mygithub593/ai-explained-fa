@@ -339,12 +339,12 @@ function MobilePopup({
       aria-label="جزئیات بلوک"
     >
       <div
-        className="relative rounded-lg border-2 bg-white p-3 shadow-lg"
+        className="relative rounded-lg border-2 bg-widget-bg p-3 shadow-lg"
         style={{ borderColor: block.border }}
       >
         {/* Pointer triangle */}
         <div
-          className={`absolute left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-white ${
+          className={`absolute left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-widget-bg ${
             popupBelow ? "-top-[8px] border-l-2 border-t-2" : "-bottom-[8px] border-b-2 border-r-2"
           }`}
           style={{ borderColor: block.border }}

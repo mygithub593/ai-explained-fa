@@ -298,7 +298,7 @@ export function DeepNetworkPlayground() {
                     <line
                       key={key}
                       x1={x1} y1={y1} x2={x2} y2={y2}
-                      stroke="#e5e7eb" strokeWidth="0.5"
+                      stroke="var(--color-border)" strokeWidth="0.5"
                     />
                   );
                 }

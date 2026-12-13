@@ -75,10 +75,10 @@ export function SharpnessExplorer() {
             <div className="overflow-hidden rounded-lg border border-border bg-foreground/[0.03]">
               <svg ref={svgRef} viewBox={`0 0 ${CURVE_W} ${CURVE_H}`} className="block w-full">
                 {/* Grid lines */}
-                <line x1={padX} y1={padTop} x2={padX} y2={padTop + plotH} stroke="#e5e7eb" strokeWidth="1" />
-                <line x1={padX} y1={padTop + plotH} x2={padX + plotW} y2={padTop + plotH} stroke="#e5e7eb" strokeWidth="1" />
+                <line x1={padX} y1={padTop} x2={padX} y2={padTop + plotH} stroke="var(--color-border)" strokeWidth="1" />
+                <line x1={padX} y1={padTop + plotH} x2={padX + plotW} y2={padTop + plotH} stroke="var(--color-border)" strokeWidth="1" />
                 {/* 0.5 horizontal line */}
-                <line x1={padX} y1={padTop + plotH * 0.5} x2={padX + plotW} y2={padTop + plotH * 0.5} stroke="#e5e7eb" strokeWidth="1" strokeDasharray="4 3" />
+                <line x1={padX} y1={padTop + plotH * 0.5} x2={padX + plotW} y2={padTop + plotH * 0.5} stroke="var(--color-border)" strokeWidth="1" strokeDasharray="4 3" />
                 {/* Boundary vertical at x=0.5 */}
                 <line x1={padX + plotW * 0.5} y1={padTop} x2={padX + plotW * 0.5} y2={padTop + plotH} stroke="#3b82f6" strokeWidth="1" strokeDasharray="4 3" opacity={0.4} />
                 {/* Axis labels */}

@@ -174,7 +174,7 @@ export function ModelComparison() {
             type="text"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            className="rounded-md border border-border bg-white px-3 py-2 font-mono text-sm text-foreground dark:bg-gray-900"
+            className="rounded-md border border-border bg-widget-bg px-3 py-2 font-mono text-sm text-foreground dark:bg-gray-900"
             spellCheck={false}
           />
 
@@ -213,7 +213,7 @@ export function ModelComparison() {
             Drag sliders (smooth)
           </span>
 
-          <div className="flex flex-col gap-2 rounded-md border border-border bg-white px-3 py-2.5 dark:bg-gray-900">
+          <div className="flex flex-col gap-2 rounded-md border border-border bg-widget-bg px-3 py-2.5 dark:bg-gray-900">
             <label className="flex items-center gap-2 text-xs text-muted">
               <span className="w-14 shrink-0 font-medium">Multiply</span>
               <input

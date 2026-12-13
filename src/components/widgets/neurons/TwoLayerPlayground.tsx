@@ -464,7 +464,7 @@ export function TwoLayerPlayground() {
           <svg viewBox={`0 0 ${NW} ${NH}`} className="w-full" style={{ maxHeight: 200 }}>
             <defs>
               <marker id="tl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af" />
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-muted)" />
               </marker>
             </defs>
 
@@ -483,13 +483,13 @@ export function TwoLayerPlayground() {
             </text>
 
             {/* Arrows: A → H1 */}
-            <line x1={INX + 18} y1={INA_Y} x2={HX - 20} y2={H1_Y} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#tl-arrow)" />
+            <line x1={INX + 18} y1={INA_Y} x2={HX - 20} y2={H1_Y} stroke="var(--color-muted)" strokeWidth="1.5" markerEnd="url(#tl-arrow)" />
             {/* Arrows: B → H1 */}
-            <line x1={INX + 18} y1={INB_Y} x2={HX - 20} y2={H1_Y + 10} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#tl-arrow)" />
+            <line x1={INX + 18} y1={INB_Y} x2={HX - 20} y2={H1_Y + 10} stroke="var(--color-muted)" strokeWidth="1.5" markerEnd="url(#tl-arrow)" />
             {/* Arrows: A → H2 */}
-            <line x1={INX + 18} y1={INA_Y} x2={HX - 20} y2={H2_Y - 10} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#tl-arrow)" />
+            <line x1={INX + 18} y1={INA_Y} x2={HX - 20} y2={H2_Y - 10} stroke="var(--color-muted)" strokeWidth="1.5" markerEnd="url(#tl-arrow)" />
             {/* Arrows: B → H2 */}
-            <line x1={INX + 18} y1={INB_Y} x2={HX - 20} y2={H2_Y} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#tl-arrow)" />
+            <line x1={INX + 18} y1={INB_Y} x2={HX - 20} y2={H2_Y} stroke="var(--color-muted)" strokeWidth="1.5" markerEnd="url(#tl-arrow)" />
 
             {/* Hidden H1 */}
             <text x={HX} y={H1_Y - 22} textAnchor="middle" className="fill-foreground text-[10px] font-bold pointer-events-none select-none">H1</text>
@@ -506,9 +506,9 @@ export function TwoLayerPlayground() {
             </text>
 
             {/* Arrows: H1 → Out */}
-            <line x1={HX + 20} y1={H1_Y} x2={OX - 20} y2={OY - 5} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#tl-arrow)" />
+            <line x1={HX + 20} y1={H1_Y} x2={OX - 20} y2={OY - 5} stroke="var(--color-muted)" strokeWidth="1.5" markerEnd="url(#tl-arrow)" />
             {/* Arrows: H2 → Out */}
-            <line x1={HX + 20} y1={H2_Y} x2={OX - 20} y2={OY + 5} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#tl-arrow)" />
+            <line x1={HX + 20} y1={H2_Y} x2={OX - 20} y2={OY + 5} stroke="var(--color-muted)" strokeWidth="1.5" markerEnd="url(#tl-arrow)" />
 
             {/* Output */}
             <text x={OX} y={OY - 24} textAnchor="middle" className="fill-foreground text-[10px] font-bold pointer-events-none select-none">Output</text>

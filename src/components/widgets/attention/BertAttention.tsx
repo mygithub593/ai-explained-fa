@@ -244,7 +244,7 @@ export function BertAttention({ excludeHeads, onlySentencesWithWord }: { exclude
                 onClick={() => { setHeadIdx(i); }}
                 className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                   i === headIdx
-                    ? "border-indigo-400 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300"
+                    ? "border-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300"
                     : "border-border text-muted hover:border-foreground/20 hover:text-foreground"
                 }`}
               >

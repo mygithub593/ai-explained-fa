@@ -88,7 +88,7 @@ function NeuronDiagram({ dot, bias, output, outColor }: {
     <svg ref={svgRef} viewBox={`0 0 ${ND_W} ${ND_H}`} className="ltr-isolate w-full mb-4 select-none" aria-label="نمودار نورون به‌صورت ضرب نقطه‌ای">
       <defs>
         <marker id="ndp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af" />
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-muted)" />
         </marker>
       </defs>
 
@@ -107,7 +107,7 @@ function NeuronDiagram({ dot, bias, output, outColor }: {
           <g key={i}>
             <circle cx={ND_IN_X} cy={node.y} r={16} fill="#f0f4ff" stroke="#3b82f6" strokeWidth="1.5" />
             <text x={ND_IN_X} y={node.y + 4} textAnchor="middle" className="fill-accent font-medium" style={{ fontSize: fontSize(11) }}>{node.label}</text>
-            <line x1={ND_IN_X + 16} y1={node.y} x2={ND_SUM_X - 26} y2={ND_SUM_Y} stroke="#9ca3af" strokeWidth="1.2" markerEnd="url(#ndp-arrow)" />
+            <line x1={ND_IN_X + 16} y1={node.y} x2={ND_SUM_X - 26} y2={ND_SUM_Y} stroke="var(--color-muted)" strokeWidth="1.2" markerEnd="url(#ndp-arrow)" />
             <text x={midX} y={midY - 5} textAnchor="middle" className="fill-muted font-mono" style={{ fontSize: fontSize(8) }}>{wLabel}</text>
           </g>
         );
@@ -120,12 +120,12 @@ function NeuronDiagram({ dot, bias, output, outColor }: {
       <text x={ND_SUM_X} y={ND_SUM_Y - 3} textAnchor="middle" className="fill-foreground font-semibold" style={{ fontSize: fontSize(10) }}>w · x</text>
       <text x={ND_SUM_X} y={ND_SUM_Y + 10} textAnchor="middle" className="fill-foreground font-semibold" style={{ fontSize: fontSize(10) }}>+ bias</text>
 
-      <line x1={ND_SUM_X} y1={ND_SUM_Y + 38} x2={ND_SUM_X} y2={ND_SUM_Y + 26} stroke="#9ca3af" strokeWidth="1" strokeDasharray="3,2" markerEnd="url(#ndp-arrow)" />
+      <line x1={ND_SUM_X} y1={ND_SUM_Y + 38} x2={ND_SUM_X} y2={ND_SUM_Y + 26} stroke="var(--color-muted)" strokeWidth="1" strokeDasharray="3,2" markerEnd="url(#ndp-arrow)" />
       <text x={ND_SUM_X} y={ND_SUM_Y + 50} textAnchor="middle" direction="rtl" className="fill-muted" style={{ fontSize: fontSize(9) }}>بایاس = {bias.toFixed(1)}</text>
 
       <text x={ND_SUM_X} y={ND_SUM_Y - 30} textAnchor="middle" className="fill-warning font-bold font-mono" style={{ fontSize: fontSize(11) }}>{preActivation.toFixed(2)}</text>
 
-      <line x1={ND_SUM_X + 26} y1={ND_SUM_Y} x2={ND_ACT_X - ND_ACT_W / 2 - 4} y2={ND_ACT_Y} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#ndp-arrow)" />
+      <line x1={ND_SUM_X + 26} y1={ND_SUM_Y} x2={ND_ACT_X - ND_ACT_W / 2 - 4} y2={ND_ACT_Y} stroke="var(--color-muted)" strokeWidth="1.5" markerEnd="url(#ndp-arrow)" />
 
       <rect x={ND_ACT_X - ND_ACT_W / 2} y={ND_ACT_Y - ND_ACT_H / 2} width={ND_ACT_W} height={ND_ACT_H} rx={8} fill="#f0fdf4" stroke="#10b981" strokeWidth="1.5" />
       <text x={ND_ACT_X} y={ND_ACT_Y - ND_ACT_H / 2 - 6} textAnchor="middle" direction="rtl" className="fill-success font-semibold" style={{ fontSize: fontSize(9) }}>فعال‌سازی</text>
@@ -134,7 +134,7 @@ function NeuronDiagram({ dot, bias, output, outColor }: {
       <line x1={ndPL} y1={opSy} x2={opSx} y2={opSy} stroke="#f59e0b" strokeWidth="1" strokeDasharray="2,2" opacity={0.6} />
       <circle cx={opSx} cy={opSy} r={5} fill="#f59e0b" stroke="white" strokeWidth="1.5" />
 
-      <line x1={ND_ACT_X + ND_ACT_W / 2 + 2} y1={ND_ACT_Y} x2={ND_OUT_X - 22} y2={ND_OUT_Y} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#ndp-arrow)" />
+      <line x1={ND_ACT_X + ND_ACT_W / 2 + 2} y1={ND_ACT_Y} x2={ND_OUT_X - 22} y2={ND_OUT_Y} stroke="var(--color-muted)" strokeWidth="1.5" markerEnd="url(#ndp-arrow)" />
 
       <text x={ND_OUT_X} y={ND_OUT_Y - 26} textAnchor="middle" direction="rtl" className="fill-foreground font-bold" style={{ fontSize: fontSize(11) }}>خروجی</text>
       <circle cx={ND_OUT_X} cy={ND_OUT_Y} r={20} fill={outColor} stroke={outColor} strokeWidth="2" />

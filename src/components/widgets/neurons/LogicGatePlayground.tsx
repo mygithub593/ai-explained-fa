@@ -106,7 +106,7 @@ export function LogicGatePlayground() {
             markerHeight="5"
             orient="auto-start-reverse"
           >
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af" />
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-muted)" />
           </marker>
         </defs>
 
@@ -186,7 +186,7 @@ export function LogicGatePlayground() {
           y1={showB ? IN_A_Y : GATE_Y}
           x2={GATE_X - GATE_W / 2 - 4}
           y2={GATE_Y}
-          stroke="#9ca3af"
+          stroke="var(--color-muted)"
           strokeWidth="1.5"
           markerEnd="url(#lg-arrow)"
         />
@@ -196,7 +196,7 @@ export function LogicGatePlayground() {
             y1={IN_B_Y}
             x2={GATE_X - GATE_W / 2 - 4}
             y2={GATE_Y}
-            stroke="#9ca3af"
+            stroke="var(--color-muted)"
             strokeWidth="1.5"
             markerEnd="url(#lg-arrow)"
           />
@@ -228,7 +228,7 @@ export function LogicGatePlayground() {
           y1={GATE_Y}
           x2={OUT_X - NODE_R - 4}
           y2={OUT_Y}
-          stroke="#9ca3af"
+          stroke="var(--color-muted)"
           strokeWidth="1.5"
           markerEnd="url(#lg-arrow)"
         />

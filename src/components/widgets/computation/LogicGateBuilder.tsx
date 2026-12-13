@@ -82,7 +82,7 @@ function GateBox({
   const output = values.get(gate.id) ?? 0;
 
   return (
-    <div className="relative rounded-lg border border-border bg-white p-3">
+    <div className="relative rounded-lg border border-border bg-widget-bg p-3">
       <button
         onClick={onRemove}
         className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-error text-[10px] font-bold text-white"
@@ -346,7 +346,7 @@ export function LogicGateBuilder() {
                 className={`rounded-lg border p-2.5 ${
                   solved
                     ? "border-success/30 bg-success/5"
-                    : "border-border bg-white"
+                    : "border-border bg-widget-bg"
                 }`}
               >
                 <div className="flex items-center gap-2 text-xs">

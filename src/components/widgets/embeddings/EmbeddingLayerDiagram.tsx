@@ -143,7 +143,7 @@ export function EmbeddingLayerDiagram() {
         <select
           value={selectedIdx}
           onChange={(e) => setSelectedIdx(Number(e.target.value))}
-          className="rounded-md border border-border bg-white px-2.5 py-1.5 text-xs font-semibold text-foreground outline-none focus:border-accent"
+          className="rounded-md border border-border bg-widget-bg px-2.5 py-1.5 text-xs font-semibold text-foreground outline-none focus:border-accent"
         >
           {ALL_WORDS.map((w, i) => (
             <option key={w} value={i}>
@@ -210,7 +210,7 @@ export function EmbeddingLayerDiagram() {
               y1={emb.y}
               x2={nxt.x - NODE_R}
               y2={nxt.y}
-              stroke="#d1d5db"
+              stroke="var(--color-border)"
               strokeWidth={0.8}
               opacity={0.4}
             />
@@ -225,7 +225,7 @@ export function EmbeddingLayerDiagram() {
             y1={nxt.y}
             x2={nxt.x + NODE_R + 30}
             y2={nxt.y}
-            stroke="#d1d5db"
+            stroke="var(--color-border)"
             strokeWidth={0.8}
             opacity={0.4}
           />
@@ -233,7 +233,7 @@ export function EmbeddingLayerDiagram() {
         {/* Arrow tip in center */}
         <polygon
           points={`${NEXT_X + NODE_R + 30},${centerY - 6} ${NEXT_X + NODE_R + 38},${centerY} ${NEXT_X + NODE_R + 30},${centerY + 6}`}
-          fill="#d1d5db"
+          fill="var(--color-border)"
           opacity={0.5}
         />
         <text

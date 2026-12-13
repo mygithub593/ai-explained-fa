@@ -98,7 +98,7 @@ function UpNextChapter({
     <Link
       href={`/${chapter.slug}`}
       aria-label={`بعدی: ${label}، ${chapter.title}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg sm:flex-row"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-widget-bg shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg sm:flex-row"
     >
       {part && (
         <div

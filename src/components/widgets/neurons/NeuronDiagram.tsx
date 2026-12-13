@@ -50,7 +50,7 @@ export function NeuronDiagram() {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="w-full" aria-label="Diagram of an artificial neuron">
         <defs>
           <marker id="nd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af" />
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-muted)" />
           </marker>
         </defs>
 
@@ -72,7 +72,7 @@ export function NeuronDiagram() {
               <circle cx={40} cy={y} r={16} fill="#f0f4ff" stroke="#3b82f6" strokeWidth="1.5" />
               <text x={40} y={y + 4} textAnchor="middle" fontSize={fontSize(11)} className="fill-foreground font-medium">{label}</text>
               {/* Weight arrow */}
-              <line x1={56} y1={y} x2={sumCx - sumR - 2} y2={sumCy} stroke="#9ca3af" strokeWidth="1.2" markerEnd="url(#nd-arrow)" />
+              <line x1={56} y1={y} x2={sumCx - sumR - 2} y2={sumCy} stroke="var(--color-muted)" strokeWidth="1.2" markerEnd="url(#nd-arrow)" />
               {/* Weight label */}
               <text
                 x={56 + (sumCx - sumR - 2 - 56) * 0.4}
@@ -93,11 +93,11 @@ export function NeuronDiagram() {
         <text x={sumCx} y={sumCy + 8} textAnchor="middle" fontSize={fontSize(10)} className="fill-foreground font-semibold">sum</text>
 
         {/* Bias */}
-        <line x1={sumCx} y1={sumCy + sumR + 14} x2={sumCx} y2={sumCy + sumR + 2} stroke="#9ca3af" strokeWidth="1" strokeDasharray="3,2" markerEnd="url(#nd-arrow)" />
+        <line x1={sumCx} y1={sumCy + sumR + 14} x2={sumCx} y2={sumCy + sumR + 2} stroke="var(--color-muted)" strokeWidth="1" strokeDasharray="3,2" markerEnd="url(#nd-arrow)" />
         <text x={sumCx} y={sumCy + sumR + 28} textAnchor="middle" fontSize={fontSize(9)} className="fill-muted">+ bias</text>
 
         {/* Arrow to activation */}
-        <line x1={sumCx + sumR + 2} y1={sumCy} x2={actCx - 52} y2={sumCy} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#nd-arrow)" />
+        <line x1={sumCx + sumR + 2} y1={sumCy} x2={actCx - 52} y2={sumCy} stroke="var(--color-muted)" strokeWidth="1.5" markerEnd="url(#nd-arrow)" />
 
         {/* Activation function box with sigmoid curve inside */}
         <rect x={actCx - 48} y={actCy - 32} width={96} height={64} rx={8} fill="#f0fdf4" stroke="#10b981" strokeWidth="1.5" />
@@ -108,7 +108,7 @@ export function NeuronDiagram() {
         <line x1={actCx - 36} y1={actCy} x2={actCx + 36} y2={actCy} stroke="#10b981" strokeWidth="0.5" opacity={0.3} />
 
         {/* Arrow to output */}
-        <line x1={actCx + 50} y1={actCy} x2={outCx - 20} y2={actCy} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#nd-arrow)" />
+        <line x1={actCx + 50} y1={actCy} x2={outCx - 20} y2={actCy} stroke="var(--color-muted)" strokeWidth="1.5" markerEnd="url(#nd-arrow)" />
 
         {/* Output node */}
         <circle cx={outCx} cy={actCy} r={18} fill="#eff6ff" stroke="#3b82f6" strokeWidth="1.5" />

@@ -286,7 +286,7 @@ export function ImageTab() {
                         className={`inline-flex w-[5.5rem] cursor-default items-center gap-1 rounded-full border px-1.5 py-0.5 font-mono text-[10px] leading-tight text-muted transition-colors duration-300 ${
                           isFlashing
                             ? "border-accent/30 bg-accent/20"
-                            : "border-border bg-white hover:border-accent/40 hover:bg-accent/5"
+                            : "border-border bg-widget-bg hover:border-accent/40 hover:bg-accent/5"
                         }`}
                         onPointerEnter={(e) => {
                           if (e.pointerType === "mouse") setHighlightedCell(`${r}-${c}`);

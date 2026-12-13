@@ -192,7 +192,7 @@ function LossCurvePanel({
           y1={pad.top}
           x2={toSvgX(0)}
           y2={pad.top + plotH}
-          stroke="#e2e8f0"
+          stroke="var(--color-border)"
           strokeWidth={0.5}
         />
         {/* Loss curve */}
@@ -301,7 +301,7 @@ function NeuronDiagramReadonly({
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full">
       <defs>
         <marker id="no-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af" />
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-muted)" />
         </marker>
       </defs>
 
@@ -324,13 +324,13 @@ function NeuronDiagramReadonly({
       </text>
 
       {/* Arrows A → Sum */}
-      <line x1={46} y1={40} x2={95} y2={66} stroke="#9ca3af" strokeWidth={1} markerEnd="url(#no-arrow)" />
+      <line x1={46} y1={40} x2={95} y2={66} stroke="var(--color-muted)" strokeWidth={1} markerEnd="url(#no-arrow)" />
       <text x={65} y={44} textAnchor="middle" className="fill-foreground text-[11px] font-bold font-mono pointer-events-none select-none">
         {wA.toFixed(1)}
       </text>
 
       {/* Arrows B → Sum */}
-      <line x1={46} y1={110} x2={95} y2={82} stroke="#9ca3af" strokeWidth={1} markerEnd="url(#no-arrow)" />
+      <line x1={46} y1={110} x2={95} y2={82} stroke="var(--color-muted)" strokeWidth={1} markerEnd="url(#no-arrow)" />
       <text x={65} y={116} textAnchor="middle" className="fill-foreground text-[11px] font-bold font-mono pointer-events-none select-none">
         {wB.toFixed(1)}
       </text>
@@ -342,13 +342,13 @@ function NeuronDiagramReadonly({
       </text>
 
       {/* Bias arrow */}
-      <line x1={110} y1={100} x2={110} y2={93} stroke="#9ca3af" strokeWidth={0.8} strokeDasharray="2,2" markerEnd="url(#no-arrow)" />
+      <line x1={110} y1={100} x2={110} y2={93} stroke="var(--color-muted)" strokeWidth={0.8} strokeDasharray="2,2" markerEnd="url(#no-arrow)" />
       <text x={110} y={112} textAnchor="middle" className="fill-foreground text-[11px] font-bold font-mono pointer-events-none select-none">
         {bias.toFixed(1)}
       </text>
 
       {/* Sum → Activation */}
-      <line x1={128} y1={74} x2={182} y2={66} stroke="#9ca3af" strokeWidth={1} markerEnd="url(#no-arrow)" />
+      <line x1={128} y1={74} x2={182} y2={66} stroke="var(--color-muted)" strokeWidth={1} markerEnd="url(#no-arrow)" />
 
       {/* Activation box */}
       <rect x={184} y={32} width={68} height={68} rx={6} fill="#f0fdf4" stroke="#10b981" strokeWidth={1.5} />
@@ -359,7 +359,7 @@ function NeuronDiagramReadonly({
       <circle cx={opSx} cy={opSy} r={3.5} fill="#f59e0b" stroke="white" strokeWidth={1} />
 
       {/* Activation → Output */}
-      <line x1={254} y1={66} x2={276} y2={66} stroke="#9ca3af" strokeWidth={1} markerEnd="url(#no-arrow)" />
+      <line x1={254} y1={66} x2={276} y2={66} stroke="var(--color-muted)" strokeWidth={1} markerEnd="url(#no-arrow)" />
 
       {/* Output node */}
       <circle cx={296} cy={66} r={18} fill={outputColor(out)} stroke={outputColor(out)} strokeWidth={1.5} />

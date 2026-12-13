@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useHideOnScroll } from "./useHideOnScroll";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader() {
   const hidden = useHideOnScroll();
@@ -20,7 +21,7 @@ export function SiteHeader() {
             یادگیری هوش مصنوعی لایه به لایه
           </span>
         </Link>
-        <nav className="ms-auto flex items-center gap-6 text-sm text-muted">
+        <nav className="ms-auto flex items-center gap-4 text-sm text-muted sm:gap-6">
           <Link
             href="/educators"
             className="whitespace-nowrap transition-colors hover:text-foreground"
@@ -35,6 +36,7 @@ export function SiteHeader() {
           >
             گیت‌هاب اصلی
           </a>
+          <ThemeToggle />
         </nav>
       </div>
     </header>

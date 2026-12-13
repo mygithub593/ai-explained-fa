@@ -263,7 +263,7 @@ export function HigherDimensions() {
               cx={v.x}
               cy={v.y}
               r={2.5}
-              fill="#1a1a2e"
+              fill="var(--color-foreground)"
               opacity={Math.max(0.1, Math.min(0.9, opacity))}
             />
           );

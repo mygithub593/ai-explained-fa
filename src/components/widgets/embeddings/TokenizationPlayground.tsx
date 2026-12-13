@@ -16,7 +16,7 @@ const EXAMPLES = [
 const TOKEN_COLORS = [
   "bg-sky-100 border-sky-300",
   "bg-emerald-100 border-emerald-300",
-  "bg-amber-100 border-amber-300",
+  "bg-amber-100 dark:bg-amber-950/60 border-amber-300",
   "bg-rose-100 border-rose-300",
   "bg-indigo-100 border-indigo-300",
   "bg-teal-100 border-teal-300",
@@ -128,7 +128,7 @@ export function TokenizationPlayground() {
         value={inputText}
         onChange={(e) => onChangeText(e.target.value)}
         rows={3}
-        className="w-full rounded-md border border-border bg-white px-2.5 py-2 text-left text-xs text-foreground outline-none focus:border-accent"
+        className="w-full rounded-md border border-border bg-widget-bg px-2.5 py-2 text-left text-xs text-foreground outline-none focus:border-accent"
       />
 
       {error ? (

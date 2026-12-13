@@ -17,7 +17,7 @@ export function ChapterCard({
   return (
     <Link
       href={`/${chapter.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-widget-bg shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
     >
       <div
         className="aspect-[16/9] border-b border-border/60 ltr-isolate"
@@ -38,7 +38,7 @@ export function ChapterCard({
           {chapter.polishing && (
             <span
               title="این فصل همچنان در حال ویرایش و ساده‌سازی بیشتر است."
-              className="inline-flex items-center rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200"
+              className="inline-flex items-center rounded-full bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-200 ring-1 ring-inset ring-amber-200"
             >
               در حال ویرایش
             </span>

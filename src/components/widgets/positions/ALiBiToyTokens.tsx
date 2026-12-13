@@ -175,7 +175,7 @@ export function ALiBiToyTokens() {
     >
       <div className="flex flex-col gap-5">
         {/* Slope slider */}
-        <div className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 dark:border-blue-900 dark:bg-blue-950/30">
+        <div className="rounded-lg border border-blue-200 dark:border-blue-800/60 bg-blue-50 dark:bg-blue-950/40 px-4 py-3 dark:border-blue-900 dark:bg-blue-950/30">
           <div className="mb-1 text-xs font-bold text-blue-700 dark:text-blue-400">
             شیب جریمه فاصله (<span className="ltr-isolate inline-block font-mono">m</span>)
           </div>
@@ -399,8 +399,8 @@ export function ALiBiToyTokens() {
               descriptionTone === "low"
                 ? "border-border bg-surface text-foreground"
                 : descriptionTone === "medium"
-                ? "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100"
-                : "border-blue-300 bg-blue-50 text-blue-900 dark:border-blue-800 dark:bg-blue-950/30 dark:text-blue-100"
+                ? "border-amber-300 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100"
+                : "border-blue-300 bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:border-blue-800 dark:bg-blue-950/30 dark:text-blue-100"
             }`}
           >
             {description}

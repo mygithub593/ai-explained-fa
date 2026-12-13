@@ -255,7 +255,7 @@ export function Transform2D() {
                     y1={hy1}
                     x2={hx2}
                     y2={hy2}
-                    stroke="#6b7280"
+                    stroke="var(--color-muted)"
                     strokeWidth={i === 0 ? 2 : 0.5}
                   />
                   <line
@@ -263,7 +263,7 @@ export function Transform2D() {
                     y1={vy1}
                     x2={vx2}
                     y2={vy2}
-                    stroke="#6b7280"
+                    stroke="var(--color-muted)"
                     strokeWidth={i === 0 ? 2 : 0.5}
                   />
                 </g>
@@ -298,8 +298,8 @@ export function Transform2D() {
                 points={ARROW_VERTS.map(([sx, sy]) =>
                   toSVG(sx, sy).join(",")
                 ).join(" ")}
-                fill="#e5e7eb"
-                stroke="#d1d5db"
+                fill="var(--color-border)"
+                stroke="var(--color-border)"
                 strokeWidth={1}
                 opacity={0.5}
               />
@@ -403,7 +403,7 @@ export function Transform2D() {
           </text>
 
           {/* Origin */}
-          <circle cx={ox} cy={oy} r={3} fill="#1a1a2e" />
+          <circle cx={ox} cy={oy} r={3} fill="var(--color-foreground)" />
         </svg>
       </div>
 

@@ -231,7 +231,7 @@ export function TwoNeuronXOR() {
                 markerHeight="4"
                 orient="auto-start-reverse"
               >
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af" />
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-muted)" />
               </marker>
             </defs>
 

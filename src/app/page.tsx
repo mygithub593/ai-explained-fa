@@ -90,7 +90,7 @@ export default function HomePage() {
             <li key={part.title}>
               <a
                 href={`#part-${i + 1}`}
-                className="block h-full rounded-xl border border-border bg-white p-3 transition-shadow hover:shadow-md"
+                className="block h-full rounded-xl border border-border bg-widget-bg p-3 transition-shadow hover:shadow-md"
               >
                 <div
                   className="h-1.5 rounded-full"
@@ -206,7 +206,7 @@ export default function HomePage() {
               <li key={c.id}>
                 <Link
                   href={`/${c.slug}`}
-                  className="group flex items-start gap-3 rounded-xl border border-border bg-white p-4 shadow-sm transition-all hover:border-accent/30 hover:shadow-md"
+                  className="group flex items-start gap-3 rounded-xl border border-border bg-widget-bg p-4 shadow-sm transition-all hover:border-accent/30 hover:shadow-md"
                 >
                   <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-xs font-bold text-accent">
                     {getAppendixLabel(c)}

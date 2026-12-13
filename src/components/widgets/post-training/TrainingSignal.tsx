@@ -162,7 +162,7 @@ function UsagePanel({ visual }: { visual: UsageVisual }) {
           ))}
         </div>
       </div>
-      <div className="rounded-lg border border-widget-border bg-white p-4">
+      <div className="rounded-lg border border-widget-border bg-widget-bg p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Label>برداشت خط لوله آموزش از این گفت‌وگو</Label>
           <Verdict passed={visual.good}>
@@ -187,7 +187,7 @@ function CheckPanel({ visual }: { visual: CheckVisual }) {
           {visual.response}
         </p>
       </div>
-      <div className="rounded-lg border border-widget-border bg-white p-4">
+      <div className="rounded-lg border border-widget-border bg-widget-bg p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Label>بررسی پاسخ در برابر پرسش</Label>
           <Verdict passed={visual.passed}>{visual.verdict}</Verdict>

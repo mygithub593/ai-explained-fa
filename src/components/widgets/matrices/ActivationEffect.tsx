@@ -155,7 +155,7 @@ function SigmoidCurve() {
           y1={xAxis}
           x2={SIG_PAD.left + SIG_PLOT_W}
           y2={xAxis}
-          stroke="#9ca3af"
+          stroke="var(--color-muted)"
           strokeWidth={0.75}
         />
         <line
@@ -163,7 +163,7 @@ function SigmoidCurve() {
           y1={SIG_PAD.top}
           x2={yMid}
           y2={xAxis}
-          stroke="#9ca3af"
+          stroke="var(--color-muted)"
           strokeWidth={0.75}
           strokeDasharray="3 2"
         />
@@ -173,7 +173,7 @@ function SigmoidCurve() {
           y1={SIG_PAD.top + SIG_PLOT_H * 0.5}
           x2={SIG_PAD.left + SIG_PLOT_W}
           y2={SIG_PAD.top + SIG_PLOT_H * 0.5}
-          stroke="#9ca3af"
+          stroke="var(--color-muted)"
           strokeWidth={0.5}
           strokeDasharray="3 2"
         />
@@ -183,7 +183,7 @@ function SigmoidCurve() {
           y1={SIG_PAD.top}
           x2={SIG_PAD.left + SIG_PLOT_W}
           y2={SIG_PAD.top}
-          stroke="#9ca3af"
+          stroke="var(--color-muted)"
           strokeWidth={0.5}
           strokeDasharray="3 2"
         />
@@ -195,27 +195,27 @@ function SigmoidCurve() {
           strokeWidth={2}
         />
         {/* X-axis labels */}
-        <text x={SIG_PAD.left} y={xAxis + 14} fontSize={9} fill="#9ca3af" textAnchor="middle">
+        <text x={SIG_PAD.left} y={xAxis + 14} fontSize={9} fill="var(--color-muted)" textAnchor="middle">
           {SIG_X_MIN}
         </text>
-        <text x={yMid} y={xAxis + 14} fontSize={9} fill="#9ca3af" textAnchor="middle">
+        <text x={yMid} y={xAxis + 14} fontSize={9} fill="var(--color-muted)" textAnchor="middle">
           0
         </text>
-        <text x={SIG_PAD.left + SIG_PLOT_W} y={xAxis + 14} fontSize={9} fill="#9ca3af" textAnchor="middle">
+        <text x={SIG_PAD.left + SIG_PLOT_W} y={xAxis + 14} fontSize={9} fill="var(--color-muted)" textAnchor="middle">
           {SIG_X_MAX}
         </text>
         {/* Y-axis labels */}
-        <text x={SIG_PAD.left - 4} y={xAxis + 3} fontSize={9} fill="#9ca3af" textAnchor="end">
+        <text x={SIG_PAD.left - 4} y={xAxis + 3} fontSize={9} fill="var(--color-muted)" textAnchor="end">
           0
         </text>
-        <text x={SIG_PAD.left - 4} y={SIG_PAD.top + SIG_PLOT_H * 0.5 + 3} fontSize={9} fill="#9ca3af" textAnchor="end">
+        <text x={SIG_PAD.left - 4} y={SIG_PAD.top + SIG_PLOT_H * 0.5 + 3} fontSize={9} fill="var(--color-muted)" textAnchor="end">
           0.5
         </text>
-        <text x={SIG_PAD.left - 4} y={SIG_PAD.top + 3} fontSize={9} fill="#9ca3af" textAnchor="end">
+        <text x={SIG_PAD.left - 4} y={SIG_PAD.top + 3} fontSize={9} fill="var(--color-muted)" textAnchor="end">
           1
         </text>
         {/* Title */}
-        <text x={SIG_W / 2} y={SIG_H - 1} fontSize={10} fill="#6b7280" textAnchor="middle">
+        <text x={SIG_W / 2} y={SIG_H - 1} fontSize={10} fill="var(--color-muted)" textAnchor="middle">
           sigmoid(x)
         </text>
       </svg>
@@ -236,14 +236,14 @@ function UnitBox({ fontSize }: { fontSize: (designPx: number) => number }) {
         width={x1 - x0}
         height={y1 - y0}
         fill="rgba(107, 114, 128, 0.04)"
-        stroke="#9ca3af"
+        stroke="var(--color-muted)"
         strokeWidth={1}
         opacity={0.5}
       />
-      <text x={mathToSVG(0, 0)[0]} y={mathToSVG(0, 0)[1] + 12} fontSize={fontSize(10)} fill="#9ca3af" textAnchor="middle">0</text>
-      <text x={mathToSVG(1, 0)[0]} y={mathToSVG(1, 0)[1] + 12} fontSize={fontSize(10)} fill="#9ca3af" textAnchor="middle">1</text>
-      <text x={mathToSVG(0, 0)[0] - 6} y={mathToSVG(0, 0)[1] + 4} fontSize={fontSize(10)} fill="#9ca3af" textAnchor="end">0</text>
-      <text x={mathToSVG(0, 1)[0] - 6} y={mathToSVG(0, 1)[1] + 4} fontSize={fontSize(10)} fill="#9ca3af" textAnchor="end">1</text>
+      <text x={mathToSVG(0, 0)[0]} y={mathToSVG(0, 0)[1] + 12} fontSize={fontSize(10)} fill="var(--color-muted)" textAnchor="middle">0</text>
+      <text x={mathToSVG(1, 0)[0]} y={mathToSVG(1, 0)[1] + 12} fontSize={fontSize(10)} fill="var(--color-muted)" textAnchor="middle">1</text>
+      <text x={mathToSVG(0, 0)[0] - 6} y={mathToSVG(0, 0)[1] + 4} fontSize={fontSize(10)} fill="var(--color-muted)" textAnchor="end">0</text>
+      <text x={mathToSVG(0, 1)[0] - 6} y={mathToSVG(0, 1)[1] + 4} fontSize={fontSize(10)} fill="var(--color-muted)" textAnchor="end">1</text>
     </g>
   );
 }
@@ -307,7 +307,7 @@ function ArrowPanel({
             mathToSVG(p.x, p.y).join(",")
           ).join(" ")}
           fill="rgba(107, 114, 128, 0.08)"
-          stroke="#6b7280"
+          stroke="var(--color-muted)"
           strokeWidth={1}
           opacity={0.4}
         />

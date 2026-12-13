@@ -53,10 +53,10 @@ function Autocomplete({
         onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
         onKeyDown={handleKeyDown}
         placeholder={placeholder}
-        className="w-full rounded-md border border-border bg-white px-2.5 py-1.5 text-left text-xs text-foreground outline-none focus:border-accent"
+        className="w-full rounded-md border border-border bg-widget-bg px-2.5 py-1.5 text-left text-xs text-foreground outline-none focus:border-accent"
       />
       {showSuggestions && suggestions.length > 0 && (
-        <div className="absolute left-0 top-full z-20 mt-1 max-h-40 w-full overflow-y-auto rounded-md border border-border bg-white shadow-lg">
+        <div className="absolute left-0 top-full z-20 mt-1 max-h-40 w-full overflow-y-auto rounded-md border border-border bg-widget-bg shadow-lg">
           {suggestions.map((word) => (
             <button
               key={word}

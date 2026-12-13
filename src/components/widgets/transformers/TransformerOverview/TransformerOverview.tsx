@@ -192,7 +192,7 @@ export function TransformerOverview() {
         )}
       </div>
       <div
-        className="mt-4 rounded-lg border-s-4 border-amber-500 bg-amber-50 px-4 py-4 shadow-sm dark:bg-amber-900/20"
+        className="mt-4 rounded-lg border-s-4 border-amber-500 bg-amber-50 dark:bg-amber-950/40 px-4 py-4 shadow-sm dark:bg-amber-900/20"
         aria-live="polite"
       >
         {repBox.label ? (

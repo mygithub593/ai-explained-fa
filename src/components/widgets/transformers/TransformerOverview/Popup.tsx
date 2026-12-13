@@ -83,7 +83,7 @@ export function Popup({
     <div
       ref={popupRef}
       dir="rtl"
-      className="absolute z-10 w-[min(300px,calc(100%-16px))] rounded-lg border border-amber-700 bg-white p-3 text-right text-xs text-foreground shadow-lg"
+      className="absolute z-10 w-[min(300px,calc(100%-16px))] rounded-lg border border-amber-700 bg-widget-bg p-3 text-right text-xs text-foreground shadow-lg"
       style={{ left: `${leftPct}%`, top: `${topPct}%`, transform }}
       role="region"
       aria-label="جزئیات خانه"
@@ -101,7 +101,7 @@ export function Popup({
       <div className="leading-relaxed">{body}</div>
       {/* Pointer triangle */}
       <div
-        className="absolute h-3 w-3 border border-amber-700 bg-white"
+        className="absolute h-3 w-3 border border-amber-700 bg-widget-bg"
         style={
           pointerDirection === "below"
             ? { left: `calc(50% - ${shift}px)`, bottom: "-7px", transform: "translateX(-50%) rotate(45deg)", borderTop: "none", borderLeft: "none" }

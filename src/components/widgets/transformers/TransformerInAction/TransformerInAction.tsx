@@ -186,7 +186,7 @@ export function TransformerInAction() {
         )}
 
         {selectedLayer && (
-          <div className="rounded-lg border-s-4 border-blue-400 bg-blue-50 px-4 py-3 text-base text-foreground/80 dark:bg-blue-900/20">
+          <div className="rounded-lg border-s-4 border-blue-400 bg-blue-50 dark:bg-blue-950/40 px-4 py-3 text-base text-foreground/80 dark:bg-blue-900/20">
             <div className="mb-1 text-xs font-medium text-blue-900 dark:text-blue-300">
               دربارهٔ این لایه
             </div>

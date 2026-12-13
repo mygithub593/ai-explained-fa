@@ -27,11 +27,11 @@ export function PredictionCard({
           مدل این بازنمایی را از آخرین واژه، یعنی{" "}
           <span className="ltr-isolate inline-block font-mono text-foreground">«{predictionSlotToken}»</span>، می‌خواند:
         </div>
-        <div className="mb-3 border-s-4 border-green-500 bg-green-50 px-3 py-2 text-sm text-foreground dark:bg-green-900/20">
+        <div className="mb-3 border-s-4 border-green-500 bg-green-50 dark:bg-green-950/40 px-3 py-2 text-sm text-foreground dark:bg-green-900/20">
           {finalRep}
         </div>
 
-        <div className="mb-3 rounded border-s-4 border-purple-400 bg-purple-50 px-3 py-2 dark:bg-purple-900/20">
+        <div className="mb-3 rounded border-s-4 border-purple-400 bg-purple-50 dark:bg-purple-950/40 px-3 py-2 dark:bg-purple-900/20">
           <div className="text-xs font-medium text-purple-900 dark:text-purple-300">
             امبدینگِ مدل دربارهٔ «{answerEmbedding.token}» چه می‌گوید
           </div>

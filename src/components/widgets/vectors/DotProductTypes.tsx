@@ -184,7 +184,7 @@ function TypeExplorer({ type }: { type: DotType }) {
         {magB > 0.1 && (
           <>
             {/* Dashed line from a to projection point */}
-            <line x1={asx} y1={asy} x2={psx} y2={psy} stroke="#94a3b8" strokeWidth={1} strokeDasharray="3 2" />
+            <line x1={asx} y1={asy} x2={psx} y2={psy} stroke="var(--color-muted)" strokeWidth={1} strokeDasharray="3 2" />
             {/* Projection dot */}
             <circle cx={psx} cy={psy} r={4} fill={dotColor} />
             {/* Projection arrow */}

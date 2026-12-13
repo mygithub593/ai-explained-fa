@@ -127,7 +127,7 @@ export function Grid({ compact, selectedCell, selectedLayer, sourceCells, onCell
                 </tspan>
               ))}
             </text>
-            <text x={labelGutterX} y={yTop + lines.length * labelLineH} textAnchor="end" fontSize={layerIdFontSize} fill="#9ca3af" pointerEvents="none">
+            <text x={labelGutterX} y={yTop + lines.length * labelLineH} textAnchor="end" fontSize={layerIdFontSize} fill="var(--color-muted)" pointerEvents="none">
               {layer}
             </text>
           </g>

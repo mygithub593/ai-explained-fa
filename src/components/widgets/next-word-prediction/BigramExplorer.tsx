@@ -945,7 +945,7 @@ export function BigramExplorer() {
               dir="ltr"
               value={startWord}
               onChange={(e) => setStartWord(e.target.value)}
-              className="ltr-isolate rounded-md border border-border bg-white px-2.5 py-1.5 font-mono text-sm text-foreground outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent/30"
+              className="ltr-isolate rounded-md border border-border bg-widget-bg px-2.5 py-1.5 font-mono text-sm text-foreground outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent/30"
             >
               {AVAILABLE_WORDS.map((w) => (
                 <option key={w} value={w}>

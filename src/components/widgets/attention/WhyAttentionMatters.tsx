@@ -572,7 +572,7 @@ export function WhyAttentionMatters({ mode = "basic" }: { mode?: Mode } = {}) {
                   style={{ left: `${boxAnchorX}px`, top: 0, transform: "translateX(-50%)", maxWidth: "calc(100% - 24px)" }}
                 >
                   <div className="mx-auto mb-1 h-3 w-px bg-indigo-400/60 dark:bg-indigo-400/40" />
-                  <div className="whitespace-nowrap rounded-md border border-indigo-400/60 bg-indigo-50 px-3 py-1.5 shadow-sm dark:border-indigo-400/40 dark:bg-indigo-950/40">
+                  <div className="whitespace-nowrap rounded-md border border-indigo-400/60 bg-indigo-50 dark:bg-indigo-950/40 px-3 py-1.5 shadow-sm dark:border-indigo-400/40 dark:bg-indigo-950/40">
                     <span className="font-semibold text-indigo-700 dark:text-indigo-300">{selectedWordText}</span>
                     <span className="text-muted">: </span>
                     <span className="text-foreground">{sentence.enrichedMeaning}</span>

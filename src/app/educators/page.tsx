@@ -81,7 +81,7 @@ export default function EducatorsPage() {
         </p>
         <ol className="mt-6 space-y-6">
           {parts.map(({ part, chapters, minutes }, i) => (
-            <li key={part.title} className="rounded-xl border border-border bg-white p-5">
+            <li key={part.title} className="rounded-xl border border-border bg-widget-bg p-5">
               <div className="h-1.5 w-12 rounded-full" style={{ backgroundColor: part.accent }} />
               <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 className="text-lg font-semibold text-foreground">

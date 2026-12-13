@@ -334,7 +334,7 @@ export function NeuronPlayground() {
               className={`px-5 py-2.5 text-sm font-bold rounded-lg transition-colors cursor-pointer border-2 ${
                 active
                   ? "bg-accent text-white border-accent shadow-md"
-                  : "bg-white text-foreground border-border hover:border-accent hover:text-accent"
+                  : "bg-widget-bg text-foreground border-border hover:border-accent hover:text-accent"
               }`}
             >
               {name}
@@ -364,7 +364,7 @@ export function NeuronPlayground() {
             markerHeight="5"
             orient="auto-start-reverse"
           >
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af" />
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-muted)" />
           </marker>
         </defs>
 
@@ -493,7 +493,7 @@ export function NeuronPlayground() {
           y1={waY}
           x2={waX}
           y2={waY + 4}
-          stroke="#9ca3af"
+          stroke="var(--color-muted)"
           strokeWidth="0.8"
           strokeDasharray="2,2"
         />
@@ -547,7 +547,7 @@ export function NeuronPlayground() {
           y1={wbY}
           x2={wbX}
           y2={wbY + 4}
-          stroke="#9ca3af"
+          stroke="var(--color-muted)"
           strokeWidth="0.8"
           strokeDasharray="2,2"
         />
@@ -618,7 +618,7 @@ export function NeuronPlayground() {
           y1={SUM_Y + 40}
           x2={SUM_X}
           y2={SUM_Y + 28}
-          stroke="#9ca3af"
+          stroke="var(--color-muted)"
           strokeWidth="1"
           strokeDasharray="3,2"
           markerEnd="url(#np-arrow)"
@@ -664,7 +664,7 @@ export function NeuronPlayground() {
           y1={SUM_Y}
           x2={ACT_X - ACT_W / 2 - 4}
           y2={ACT_Y}
-          stroke="#9ca3af"
+          stroke="var(--color-muted)"
           strokeWidth="1.5"
           markerEnd="url(#np-arrow)"
         />
@@ -725,7 +725,7 @@ export function NeuronPlayground() {
           y1={ACT_Y}
           x2={OUT_X - 26}
           y2={OUT_Y}
-          stroke="#9ca3af"
+          stroke="var(--color-muted)"
           strokeWidth="1.5"
           markerEnd="url(#np-arrow)"
         />

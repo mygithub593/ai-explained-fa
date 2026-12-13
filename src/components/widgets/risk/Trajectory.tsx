@@ -237,7 +237,7 @@ export function Trajectory() {
       <div className="not-prose mb-2 flex flex-wrap items-center gap-2">
         <span className="text-xs font-semibold text-muted">{step.when}</span>
         {step.imagined && (
-          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">سناریوی خیالی، نه پیش‌بینی</span>
+          <span className="rounded-full bg-amber-100 dark:bg-amber-950/60 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:text-amber-200">سناریوی خیالی، نه پیش‌بینی</span>
         )}
       </div>
       <p className="not-prose mb-3 text-base leading-relaxed text-foreground">{step.could}</p>

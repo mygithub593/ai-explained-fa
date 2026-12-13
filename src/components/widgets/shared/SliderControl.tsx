@@ -59,7 +59,7 @@ export function SliderControl({
             );
           })}
         </Slider.Track>
-        <Slider.Thumb className="block h-6 w-6 rounded-full border-2 border-accent bg-white shadow-sm transition-shadow focus:outline-none focus:ring-2 focus:ring-accent/30 sm:h-4 sm:w-4" />
+        <Slider.Thumb className="block h-6 w-6 rounded-full border-2 border-accent bg-widget-bg shadow-sm transition-shadow focus:outline-none focus:ring-2 focus:ring-accent/30 sm:h-4 sm:w-4" />
       </Slider.Root>
       <span className="hidden w-12 shrink-0 text-left font-mono text-[10px] text-muted sm:block">
         {displayValue}

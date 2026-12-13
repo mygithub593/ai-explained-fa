@@ -116,8 +116,8 @@ export function NeuronResponseCurve() {
         aria-label="نمودار خروجی نورون بر حسب میزان شباهت ورودی به خرس"
       >
         {/* axes */}
-        <line x1={PLOT_L} y1={PLOT_T} x2={PLOT_L} y2={PLOT_B} stroke="#9ca3af" strokeWidth="1" />
-        <line x1={PLOT_L} y1={PLOT_B} x2={PLOT_R} y2={PLOT_B} stroke="#9ca3af" strokeWidth="1" />
+        <line x1={PLOT_L} y1={PLOT_T} x2={PLOT_L} y2={PLOT_B} stroke="var(--color-muted)" strokeWidth="1" />
+        <line x1={PLOT_L} y1={PLOT_B} x2={PLOT_R} y2={PLOT_B} stroke="var(--color-muted)" strokeWidth="1" />
 
         {/* y ticks: 0, 0.5, 1 */}
         {[0, 0.5, 1].map((o) => (
@@ -151,7 +151,7 @@ export function NeuronResponseCurve() {
         {/* x ticks */}
         {xTicks.map((v) => (
           <g key={v}>
-            <line x1={xPix(v)} y1={PLOT_B} x2={xPix(v)} y2={PLOT_B + 4} stroke="#9ca3af" strokeWidth="1" />
+            <line x1={xPix(v)} y1={PLOT_B} x2={xPix(v)} y2={PLOT_B + 4} stroke="var(--color-muted)" strokeWidth="1" />
             <text x={xPix(v)} y={PLOT_B + 6 + 10 * ts} textAnchor="middle" className="fill-muted font-mono" style={{ fontSize: fontSize(10) }}>
               {v.toFixed(1)}
             </text>

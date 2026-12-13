@@ -170,7 +170,7 @@ export function UnigramPredictor() {
               ) : (
                 <div className="space-y-2">
                   {correctAnswers.includes(sentence.answer) ? (
-                    <div className="flex items-center gap-2 rounded-md bg-green-50 px-3 py-2 text-sm font-medium text-green-700">
+                    <div className="flex items-center gap-2 rounded-md bg-green-50 dark:bg-green-950/40 px-3 py-2 text-sm font-medium text-green-700 dark:text-green-300">
                       <span>&#10003;</span> Lucky! The answer was &ldquo;{sentence.answer}&rdquo;
                     </div>
                   ) : (

@@ -125,14 +125,14 @@ export function TrendLines({ chart }: { chart: TrendChart }) {
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`${chart.title}: ${chart.unit}`}>
           {ticks.map((t) => (
             <g key={t}>
-              <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="#e5e7eb" strokeWidth={1} />
-              <text x={PAD.left - 8} y={y(t) + 4} fontSize={11} textAnchor="end" fill="#6b7280">
+              <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="var(--color-border)" strokeWidth={1} />
+              <text x={PAD.left - 8} y={y(t) + 4} fontSize={11} textAnchor="end" fill="var(--color-muted)">
                 {formatNumber(t)}
               </text>
             </g>
           ))}
           {[...new Set(years)].map((year) => (
-            <text key={year} x={x(year)} y={H - 10} fontSize={11} textAnchor="middle" fill="#6b7280">
+            <text key={year} x={x(year)} y={H - 10} fontSize={11} textAnchor="middle" fill="var(--color-muted)">
               {year}
             </text>
           ))}
@@ -170,7 +170,7 @@ export function TrendLines({ chart }: { chart: TrendChart }) {
                       strokeWidth={2}
                     />
                     {hovered === id && (
-                      <text x={x(p.year)} y={y(p.value) - 12} fontSize={12} textAnchor="middle" fill="#111827" fontWeight={600}>
+                      <text x={x(p.year)} y={y(p.value) - 12} fontSize={12} textAnchor="middle" fill="var(--color-foreground)" fontWeight={600}>
                         {p.range ? `${formatNumber(p.range[0])}–${formatNumber(p.range[1])}` : formatNumber(p.value)}
                         {p.projected ? " (پیش‌بینی)" : ""}
                       </text>

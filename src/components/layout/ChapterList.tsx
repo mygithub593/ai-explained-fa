@@ -40,7 +40,7 @@ function ChapterItem({ ch, isActive, label, onNavigate }: ChapterItemProps) {
           {ch.polishing && (
             <span
               title="این فصل همچنان در حال ویرایش و ساده‌سازی بیشتر است."
-              className="ms-1.5 inline-flex items-center rounded-full bg-amber-50 px-1.5 py-0 text-[10px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200 align-middle"
+              className="ms-1.5 inline-flex items-center rounded-full bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0 text-[10px] font-semibold text-amber-800 dark:text-amber-200 ring-1 ring-inset ring-amber-200 align-middle"
             >
               در حال ویرایش
             </span>

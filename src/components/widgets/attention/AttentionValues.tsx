@@ -257,7 +257,7 @@ export function AttentionValues({
           <div className="text-xs font-semibold text-muted">نحوه تطابق هر مقدار</div>
           <div className="flex flex-wrap gap-2">
             {contributors.map((i) => (
-              <div key={i} className="min-w-[13rem] flex-1 rounded-lg border border-indigo-400/50 bg-indigo-50 px-3 py-2 text-sm dark:bg-indigo-950/40">
+              <div key={i} className="min-w-[13rem] flex-1 rounded-lg border border-indigo-400/50 bg-indigo-50 dark:bg-indigo-950/40 px-3 py-2 text-sm dark:bg-indigo-950/40">
                 <div className="flex items-baseline justify-between gap-2 border-b border-indigo-400/30 pb-1">
                   <span className="font-bold text-indigo-700 dark:text-indigo-300">«{example.words[i]}»</span>
                   <span className="ltr-isolate font-mono text-sm font-bold text-accent">{pct(weightByIndex.get(i) ?? 0)}</span>
