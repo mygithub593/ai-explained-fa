@@ -113,8 +113,8 @@ function audit() {
   const sorted = [...aliasMap.keys()].sort((a, b) => b.length - a.length);
   const escaped = sorted.map((a) => a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const regex = new RegExp(
-    `(?<![A-Za-z0-9_])(?:${escaped.join("|")})(?![A-Za-z0-9_])`,
-    "gi",
+    `(?<![\\p{L}\\p{N}_\\u200c])(?:${escaped.join("|")})(?![\\p{L}\\p{N}_\\u200c])`,
+    "giu",
   );
   const chapters = listChapters();
   const counts = new Map(); // canonical -> count
