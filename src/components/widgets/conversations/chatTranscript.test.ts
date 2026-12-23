@@ -33,8 +33,8 @@ describe("exchanges", () => {
 
   it("ends with a question that only makes sense from the earlier turns", () => {
     const last = exchanges[exchanges.length - 1];
-    expect(transcript[last - 1].text).not.toMatch(/Canberra|Australia/);
-    expect(transcript[last].text).toContain("Canberra");
+    expect(transcript[last - 1].text).not.toMatch(/کانبرا|استرالیا/);
+    expect(transcript[last].text).toContain("کانبرا");
   });
 });
 
@@ -96,7 +96,7 @@ describe("bubbles", () => {
     const withSystem = withSystemPrompt();
     expect(withSystem[0].role).toBe("system");
     expect(isVisible(withSystem[0])).toBe(false);
-    expect(senderLabel(withSystem[0])).toBe("System prompt");
+    expect(senderLabel(withSystem[0])).toBe("پرامپت سیستمی");
     expect(withSystem.slice(1).every(isVisible)).toBe(true);
   });
 

@@ -28,7 +28,7 @@ describe("completionExamples", () => {
 
   it("says in every note that both are plausible", () => {
     for (const example of completionExamples) {
-      expect(example.note).toMatch(/[Bb]oth/);
+      expect(example.note).toMatch(/هر دو/);
     }
   });
 });

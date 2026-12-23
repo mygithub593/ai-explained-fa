@@ -4,11 +4,10 @@ import { composeEmail, type Email, type FeedbackPayload } from "@/lib/feedback-e
 
 const POSTMARK_ENDPOINT = "https://api.postmarkapp.com/email";
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
-const RECIPIENT = "rob.ennals@gmail.com";
 
 // EMAIL_PROVIDER chooses "resend" (default) or "postmark".
-// Each sender returns null when its env vars aren't configured.
-async function sendWithResend(email: Email): Promise<Response | null> {
+// Each sender returns null when its env vars (including FEEDBACK_RECIPIENT) aren't configured.
+async function sendWithResend(email: Email, recipient: string): Promise<Response | null> {
   const token = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM;
   if (!token || !from) return null;
@@ -21,7 +20,7 @@ async function sendWithResend(email: Email): Promise<Response | null> {
     },
     body: JSON.stringify({
       from,
-      to: [RECIPIENT],
+      to: [recipient],
       cc: [email.replyTo],
       reply_to: [email.replyTo],
       subject: email.subject,
@@ -30,7 +29,7 @@ async function sendWithResend(email: Email): Promise<Response | null> {
   });
 }
 
-async function sendWithPostmark(email: Email): Promise<Response | null> {
+async function sendWithPostmark(email: Email, recipient: string): Promise<Response | null> {
   const token = process.env.POSTMARK_TOKEN;
   const from = process.env.POSTMARK_FROM;
   if (!token || !from) return null;
@@ -44,7 +43,7 @@ async function sendWithPostmark(email: Email): Promise<Response | null> {
     },
     body: JSON.stringify({
       From: from,
-      To: RECIPIENT,
+      To: recipient,
       Cc: email.replyTo,
       ReplyTo: email.replyTo,
       Subject: email.subject,
@@ -55,6 +54,7 @@ async function sendWithPostmark(email: Email): Promise<Response | null> {
 }
 
 export async function POST(request: Request) {
+  const recipient = process.env.FEEDBACK_RECIPIENT?.trim();
   const provider =
     process.env.EMAIL_PROVIDER === "postmark" ? "postmark" : "resend";
 
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
   try {
     body = (await request.json()) as FeedbackPayload;
   } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    return NextResponse.json({ error: "درخواست نامعتبر است." }, { status: 400 });
   }
 
   if (body.hp_referrer && body.hp_referrer.trim().length > 0) {
@@ -75,15 +75,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: composed.error }, { status: 400 });
   }
 
+  if (!recipient) {
+    return NextResponse.json(
+      { error: "بخش ارسال پیام موقتاً در دسترس نیست. لطفاً بعداً دوباره تلاش کنید." },
+      { status: 503 },
+    );
+  }
+
   const outgoing = composed.email;
   const sendRes =
     provider === "postmark"
-      ? await sendWithPostmark(outgoing)
-      : await sendWithResend(outgoing);
+      ? await sendWithPostmark(outgoing, recipient)
+      : await sendWithResend(outgoing, recipient);
 
   if (!sendRes) {
     return NextResponse.json(
-      { error: "Feedback is temporarily unavailable. Please try again later." },
+      { error: "بخش ارسال پیام موقتاً در دسترس نیست. لطفاً بعداً دوباره تلاش کنید." },
       { status: 503 },
     );
   }
@@ -92,7 +99,7 @@ export async function POST(request: Request) {
     const detail = await sendRes.text();
     console.error(`${provider} error`, sendRes.status, detail);
     return NextResponse.json(
-      { error: "Couldn't send your message. Please try again." },
+      { error: "ارسال پیام انجام نشد. لطفاً دوباره تلاش کنید." },
       { status: 502 },
     );
   }

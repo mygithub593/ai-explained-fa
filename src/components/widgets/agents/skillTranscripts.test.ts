@@ -127,9 +127,9 @@ describe("skill transcript rendering", () => {
     const scenario = getSkillScenario("tool-use");
     const request = scenario.turns.find((t) => t.role === "skill-request")!;
     const document = scenario.turns.find((t) => t.role === "skill-document")!;
-    expect(skillSenderLabel(request)).toBe("Model");
+    expect(skillSenderLabel(request)).toBe("مدل");
     expect(skillSenderKind(request)).toBe("model");
-    expect(skillSenderLabel(document)).toBe("Skill library");
+    expect(skillSenderLabel(document)).toBe("کتابخانه مهارت‌ها");
     expect(skillSenderKind(document)).toBe("tool");
   });
 
@@ -137,7 +137,7 @@ describe("skill transcript rendering", () => {
     const result = getSkillScenario("tool-use").turns.find(
       (t) => t.role === "tool-result"
     )!;
-    expect(skillSenderLabel(result)).toBe("Council website");
+    expect(skillSenderLabel(result)).toBe("وب‌سایت شهرداری");
   });
 });
 

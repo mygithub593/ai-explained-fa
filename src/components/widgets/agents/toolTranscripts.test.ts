@@ -75,13 +75,13 @@ describe("senderLabel", () => {
     const scenario = getScenario("chained");
     const call = scenario.turns.find((t) => t.role === "tool-call")!;
     const result = scenario.turns.find((t) => t.role === "tool-result")!;
-    expect(senderLabel(call)).toBe("Model");
-    expect(senderLabel(result)).toBe("Email search");
+    expect(senderLabel(call)).toBe("مدل");
+    expect(senderLabel(result)).toBe("جستجوی ایمیل");
   });
 
   it("labels the person Human rather than You", () => {
     const first = getScenario("search").turns.find((t) => t.role === "user")!;
-    expect(senderLabel(first)).toBe("Human");
+    expect(senderLabel(first)).toBe("انسان");
   });
 });
 

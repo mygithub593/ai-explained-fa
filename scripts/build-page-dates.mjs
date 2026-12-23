@@ -23,7 +23,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const CHAPTERS_DIR = "src/app/(tutorial)";
 const OUTPUT = join(ROOT, "src/lib/page-dates.generated.ts");
-const PUBLIC_REPO = "https://github.com/robennals/ai-explained.git";
+const PUBLIC_REPO = "https://github.com/mygithub593/ai-explained-fa.git";
 
 function git(...args) {
   return execFileSync("git", args, { cwd: ROOT, encoding: "utf-8" }).trim();

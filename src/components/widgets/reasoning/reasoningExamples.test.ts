@@ -38,7 +38,7 @@ describe("counting letters", () => {
       .map((c, i) => (c === "r" ? i + 1 : 0))
       .filter(Boolean);
     expect(positions).toEqual([3, 8, 9]);
-    expect(example.trace.join(" ")).toContain("3, 8 and 9");
-    expect(example.answer.toLowerCase()).toContain("three");
+    expect(example.trace.join(" ")).toContain("۳، ۸ و ۹");
+    expect(example.answer).toContain("سه بار");
   });
 });

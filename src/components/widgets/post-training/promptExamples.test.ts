@@ -8,13 +8,13 @@ describe("promptExamples", () => {
   });
 
   it("is mostly not questions, which is the point of the section", () => {
-    const questions = promptExamples.filter((e) => e.prompt.includes("?"));
+    const questions = promptExamples.filter((e) => e.prompt.includes("؟"));
     expect(questions.length).toBe(1);
     expect(promptExamples.length).toBeGreaterThanOrEqual(5);
   });
 
   it("ends on the question, so it reads as one more kind of text", () => {
-    expect(promptExamples[promptExamples.length - 1].prompt).toContain("?");
+    expect(promptExamples[promptExamples.length - 1].prompt).toContain("؟");
   });
 
   it("gives every example a prompt and a completion", () => {

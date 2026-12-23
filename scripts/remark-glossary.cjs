@@ -8,29 +8,9 @@
  */
 const { readFileSync, readdirSync } = require("node:fs");
 const { join } = require("node:path");
+const matter = require("gray-matter");
 
 const ENTRIES_DIR = join(__dirname, "..", "src/content/glossary");
-
-function parseFrontmatter(raw) {
-  const m = /^---\n([\s\S]*?)\n---/.exec(raw);
-  if (!m) return {};
-  const data = {};
-  for (const line of m[1].split("\n")) {
-    const kv = /^(\w+):\s*(.*)$/.exec(line);
-    if (!kv) continue;
-    let v = kv[2].trim();
-    if (v.startsWith("[") && v.endsWith("]")) {
-      data[kv[1]] = v
-        .slice(1, -1)
-        .split(",")
-        .map((s) => s.trim().replace(/^["']|["']$/g, ""))
-        .filter(Boolean);
-    } else {
-      data[kv[1]] = v.replace(/^["']|["']$/g, "");
-    }
-  }
-  return data;
-}
 
 function loadAliasMap() {
   // alias.toLowerCase() -> entry slug (URL-safe identifier from filename).
@@ -44,7 +24,7 @@ function loadAliasMap() {
   for (const f of files) {
     const slug = f.replace(/\.mdx$/, "");
     const raw = readFileSync(join(ENTRIES_DIR, f), "utf-8");
-    const data = parseFrontmatter(raw);
+    const { data } = matter(raw);
     if (!data.term) continue;
     const all = [data.term, ...(Array.isArray(data.aliases) ? data.aliases : [])];
     for (const a of all) map.set(String(a).toLowerCase(), slug);

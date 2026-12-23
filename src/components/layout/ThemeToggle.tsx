@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
+
+const THEME_EVENT = "theme-change";
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
@@ -15,40 +17,67 @@ function applyTheme(theme: Theme) {
   }
 }
 
-export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("light");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const isDark = document.documentElement.classList.contains("dark");
-    setTheme(isDark ? "dark" : "light");
-    setMounted(true);
-
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const onSystemChange = (e: MediaQueryListEvent) => {
-      try {
-        if (!localStorage.getItem("theme")) {
-          const next: Theme = e.matches ? "dark" : "light";
-          setTheme(next);
-          applyTheme(next);
-        }
-      } catch {
-        // ignore storage errors
+function subscribeTheme(onStoreChange: () => void) {
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const onSystemChange = (e: MediaQueryListEvent) => {
+    try {
+      if (!localStorage.getItem("theme")) {
+        applyTheme(e.matches ? "dark" : "light");
+        onStoreChange();
       }
-    };
-    media.addEventListener("change", onSystemChange);
-    return () => media.removeEventListener("change", onSystemChange);
-  }, []);
+    } catch {
+      // ignore storage errors
+    }
+  };
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === "theme" || e.key === null) {
+      const next: Theme =
+        e.newValue === "dark"
+          ? "dark"
+          : e.newValue === "light"
+            ? "light"
+            : media.matches
+              ? "dark"
+              : "light";
+      applyTheme(next);
+      onStoreChange();
+    }
+  };
+  window.addEventListener(THEME_EVENT, onStoreChange);
+  window.addEventListener("storage", onStorage);
+  media.addEventListener("change", onSystemChange);
+  return () => {
+    window.removeEventListener(THEME_EVENT, onStoreChange);
+    window.removeEventListener("storage", onStorage);
+    media.removeEventListener("change", onSystemChange);
+  };
+}
+
+function getThemeSnapshot(): Theme {
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
+
+function getServerSnapshot(): Theme | null {
+  return null;
+}
+
+export function ThemeToggle() {
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getServerSnapshot,
+  );
+  const mounted = theme !== null;
 
   const toggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    setTheme(next);
     applyTheme(next);
     try {
       localStorage.setItem("theme", next);
     } catch {
       // ignore storage errors
     }
+    window.dispatchEvent(new Event(THEME_EVENT));
   };
 
   const label =

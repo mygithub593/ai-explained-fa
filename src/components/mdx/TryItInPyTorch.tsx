@@ -10,7 +10,7 @@ interface TryItInPyTorchProps {
 
 export function TryItInPyTorch({ notebook, children }: TryItInPyTorchProps) {
   const branch = process.env.NEXT_PUBLIC_GIT_BRANCH ?? "main";
-  const colabUrl = `https://colab.research.google.com/github/robennals/ai-explained/blob/${branch}/notebooks/${notebook}.ipynb`;
+  const colabUrl = `https://colab.research.google.com/github/mygithub593/ai-explained-fa/blob/${branch}/notebooks/${notebook}.ipynb`;
 
   return (
     <div
@@ -30,7 +30,7 @@ export function TryItInPyTorch({ notebook, children }: TryItInPyTorchProps) {
           با <bdi>PyTorch</bdi> آشنا نیستید؟{" "}
           <Link
             href={`/${PYTORCH_APPENDIX_SLUG}`}
-            className="font-medium text-orange-700 underline underline-offset-2 hover:text-orange-800"
+            className="font-medium text-orange-700 underline underline-offset-2 hover:text-orange-800 dark:text-orange-400 dark:hover:text-orange-300"
           >
             از ضمیمه PyTorch از صفر شروع کنید
           </Link>

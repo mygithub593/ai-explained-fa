@@ -36,8 +36,11 @@ describe("track", () => {
     expect(sendGAEvent).not.toHaveBeenCalled();
   });
 
-  it("sends the event once GA is loaded", () => {
+  it("sends the event once GA is loaded", async () => {
+    vi.stubEnv("NEXT_PUBLIC_GA_ID", "G-TEST123");
     vi.stubEnv("NEXT_PUBLIC_VERCEL_ENV", "preview");
+    vi.resetModules();
+    ({ track } = await import("./analytics"));
     vi.stubGlobal("window", { dataLayer: [] });
     track("quiz_answer", { chapter: "vectors", question: 2, correct: true });
     expect(sendGAEvent).toHaveBeenCalledWith("event", "quiz_answer", {
@@ -47,8 +50,11 @@ describe("track", () => {
     });
   });
 
-  it("holds events sent before GA's dataLayer exists, then delivers them in order", () => {
+  it("holds events sent before GA's dataLayer exists, then delivers them in order", async () => {
+    vi.stubEnv("NEXT_PUBLIC_GA_ID", "G-TEST123");
     vi.stubEnv("NEXT_PUBLIC_VERCEL_ENV", "production");
+    vi.resetModules();
+    ({ track } = await import("./analytics"));
     const fakeWindow: { dataLayer?: unknown[] } = {};
     vi.stubGlobal("window", fakeWindow);
 
@@ -64,8 +70,11 @@ describe("track", () => {
     ]);
   });
 
-  it("gives up on held events if GA never loads", () => {
+  it("gives up on held events if GA never loads", async () => {
+    vi.stubEnv("NEXT_PUBLIC_GA_ID", "G-TEST123");
     vi.stubEnv("NEXT_PUBLIC_VERCEL_ENV", "production");
+    vi.resetModules();
+    ({ track } = await import("./analytics"));
     const fakeWindow: { dataLayer?: unknown[] } = {};
     vi.stubGlobal("window", fakeWindow);
 

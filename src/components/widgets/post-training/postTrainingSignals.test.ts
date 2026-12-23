@@ -61,22 +61,22 @@ describe("individual illustrations", () => {
   it("names two separate models, so the judging does not read as one chat", () => {
     const visual = getApproach("constitution").visual;
     if (visual.type !== "judge") throw new Error("expected a judge");
-    expect(visual.responseLabel).toContain("Model A");
-    expect(visual.verdictLabel).toContain("Model B");
-    expect(visual.verdictLabel).toContain("Model A");
+    expect(visual.responseLabel).toContain("مدل الف");
+    expect(visual.verdictLabel).toContain("مدل ب");
+    expect(visual.verdictLabel).toContain("مدل الف");
   });
 
   it("explains the reward model where the reader will see it, not in the note", () => {
     const comparison = getApproach("comparison");
-    expect(comparison.outcome).toMatch(/second model|predicts/);
+    expect(comparison.outcome).toMatch(/مدل دوم|پیش‌بینی/);
     expect(comparison.outcome).toContain("RLHF");
   });
 
   it("asks for whole numbers rather than primes", () => {
     const visual = getApproach("checker").visual;
     if (visual.type !== "check") throw new Error("expected a check");
-    expect(visual.prompt).not.toMatch(/prime/i);
-    expect(visual.steps.join(" ")).not.toMatch(/prime/i);
+    expect(visual.prompt).not.toMatch(/prime|عدد اول/i);
+    expect(visual.steps.join(" ")).not.toMatch(/prime|عدد اول/i);
     expect(83 * 97).toBe(8051);
   });
 
@@ -98,9 +98,9 @@ describe("individual illustrations", () => {
     const visual = getApproach("checker").visual;
     if (visual.type !== "check") throw new Error("expected a check");
     expect(83 * 97).toBe(8051);
-    expect(visual.prompt).toContain("8,051");
-    expect(visual.response).toContain("83");
-    expect(visual.response).toContain("97");
+    expect(visual.prompt).toContain("۸٬۰۵۱");
+    expect(visual.response).toContain("۸۳");
+    expect(visual.response).toContain("۹۷");
   });
 });
 

@@ -5,17 +5,17 @@ import { chapterMetadata } from "./chapter-metadata";
 describe("getChapterRefLabel", () => {
   it("labels a main chapter with its 1-based position", () => {
     // computation is the first main chapter, next-word-prediction the sixth.
-    expect(getChapterRefLabel(getChapter("computation")!)).toBe("Chapter 1");
-    expect(getChapterRefLabel(getChapter("next-word-prediction")!)).toBe("Chapter 6");
+    expect(getChapterRefLabel(getChapter("computation")!)).toBe("فصل ۱");
+    expect(getChapterRefLabel(getChapter("next-word-prediction")!)).toBe("فصل ۶");
   });
 
   it("labels the intro chapter by title, since it isn't numbered", () => {
-    expect(getChapterRefLabel(getChapter("introduction")!)).toBe("Introduction");
+    expect(getChapterRefLabel(getChapter("introduction")!)).toBe("مقدمه");
   });
 
   it("labels appendix chapters as appendices", () => {
-    expect(getChapterRefLabel(getChapter("appendix-pytorch")!)).toBe("Appendix A1");
-    expect(getChapterRefLabel(getChapter("glossary")!)).toBe("Appendix A2");
+    expect(getChapterRefLabel(getChapter("appendix-pytorch")!)).toBe("ضمیمه ض۱");
+    expect(getChapterRefLabel(getChapter("glossary")!)).toBe("ضمیمه ض۲");
   });
 });
 
@@ -28,8 +28,10 @@ describe("searchTitle", () => {
   });
 
   it("is what the page title and link previews use", () => {
+    const expected = getChapter("transformers")!.searchTitle;
     const meta = chapterMetadata("transformers");
-    expect(meta.title).toBe("Transformers: How LLMs Work Inside");
-    expect(meta.openGraph?.title).toBe("Transformers: How LLMs Work Inside");
+    expect(expected).toBeTruthy();
+    expect(meta.title).toBe(expected);
+    expect(meta.openGraph?.title).toBe(expected);
   });
 });

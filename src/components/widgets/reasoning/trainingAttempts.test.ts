@@ -41,10 +41,13 @@ describe("attempts", () => {
   });
 
   it("is a problem the reader can check in one line, whatever it took to find", () => {
+    const asciiAnswer = correctAnswer.replace(/[۰-۹]/g, (d) =>
+      String(d.charCodeAt(0) - 0x06f0)
+    );
     expect(check.length).toBeLessThan(60);
-    expect(Number(correctAnswer) % 7).toBe(0);
+    expect(Number(asciiAnswer) % 7).toBe(0);
     expect(
-      String(correctAnswer)
+      asciiAnswer
         .split("")
         .reduce((a, d) => a + Number(d), 0)
     ).toBe(11);

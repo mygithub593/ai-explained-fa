@@ -24,7 +24,7 @@ describe("memoryScenarios", () => {
   it("separates the conversations in time wherever there are two", () => {
     for (const scenario of memoryScenarios) {
       if (scenario.conversations.length > 1) {
-        expect(scenario.conversations[1].when).toMatch(/later/);
+        expect(scenario.conversations[1].when).toMatch(/بعد/);
       }
     }
   });
@@ -76,8 +76,8 @@ describe("remembering a preference", () => {
       const secondResult = second.turns.find(
         (t) => t.role === "memory-result"
       )!;
-      expect(firstResult.text).toMatch(/Nothing saved/);
-      expect(secondResult.text).not.toMatch(/Nothing saved/);
+      expect(firstResult.text).toMatch(/هیچ مورد ذخیره‌شده‌ای/);
+      expect(secondResult.text).not.toMatch(/هیچ مورد ذخیره‌شده‌ای/);
     }
   });
 
@@ -91,13 +91,13 @@ describe("remembering a preference", () => {
     const [first, second] = scenario.conversations;
     const written = first.turns.find((t) => t.role === "memory-write")!;
     const read = second.turns.find((t) => t.role === "memory-result")!;
-    expect(written.text).toContain("09:00");
-    expect(read.text).toContain("09:00");
+    expect(written.text).toContain("۰۹:۰۰");
+    expect(read.text).toContain("۰۹:۰۰");
   });
 
   it("surfaces the memory rather than silently obeying it", () => {
     const second = scenario.conversations[1].turns;
-    expect(second[second.length - 1].text).toMatch(/mentioned before/);
+    expect(second[second.length - 1].text).toMatch(/قبلاً گفته بودید/);
   });
 });
 
@@ -114,7 +114,7 @@ describe("learning from a mistake", () => {
     expect(texts[0]).toContain("search_memory");
     // The full list would be long and beside the point, so say it is elided
     // rather than pretending these are the only tools on offer.
-    expect(texts[0]).toContain("left out here");
+    expect(texts[0]).toContain("حذف شده‌اند");
   });
 
   it("gets it wrong, is corrected, and only then writes anything down", () => {
@@ -153,9 +153,9 @@ describe("rendering", () => {
   it("attributes writes to the model and results to the store", () => {
     const write = allTurns.find((t) => t.role === "memory-write")!;
     const result = allTurns.find((t) => t.role === "memory-result")!;
-    expect(senderLabel(write)).toBe("Model");
+    expect(senderLabel(write)).toBe("مدل");
     expect(senderKind(write)).toBe("model");
-    expect(senderLabel(result)).toBe("Memory store");
+    expect(senderLabel(result)).toBe("مخزن حافظه");
     expect(senderKind(result)).toBe("tool");
   });
 });
