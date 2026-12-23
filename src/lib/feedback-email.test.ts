@@ -20,19 +20,19 @@ describe("composeEmail — chapter feedback", () => {
 
   it("requires a message", () => {
     expect(composeEmail({ email: "ada@example.com" }, PAGE)).toEqual({
-      error: "Message required (max 5000 chars).",
+      error: "لطفاً متن پیام را وارد کنید (حداکثر ۵۰۰۰ کاراکتر).",
     });
   });
 
   it("rejects a message over 5000 characters", () => {
     expect(composeEmail({ email: "ada@example.com", message: "x".repeat(5001) }, PAGE)).toEqual({
-      error: "Message too long (max 5000 chars).",
+      error: "متن پیام بیش از حد طولانی است (حداکثر ۵۰۰۰ کاراکتر).",
     });
   });
 
   it("requires a valid email", () => {
     expect(composeEmail({ email: "nope", message: "hi" }, PAGE)).toEqual({
-      error: "Valid email required.",
+      error: "لطفاً یک نشانی ایمیل معتبر وارد کنید.",
     });
   });
 });
@@ -71,10 +71,10 @@ describe("composeEmail — educator sign-up", () => {
 
   it("requires the organization and course", () => {
     expect(composeEmail({ ...educator, organization: " " }, PAGE)).toEqual({
-      error: "School or organization and course are required.",
+      error: "نام مدرسه یا سازمان و نام دوره الزامی است.",
     });
     expect(composeEmail({ ...educator, course: "" }, PAGE)).toEqual({
-      error: "School or organization and course are required.",
+      error: "نام مدرسه یا سازمان و نام دوره الزامی است.",
     });
   });
 });

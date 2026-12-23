@@ -33,19 +33,19 @@ function trimmed(value: string | undefined, max: number): string {
 export function composeEmail(body: FeedbackPayload, referer: string): ComposeResult {
   const email = (body.email ?? "").trim();
   if (!email || email.length > 200 || !EMAIL_RE.test(email)) {
-    return { error: "Valid email required." };
+    return { error: "لطفاً یک نشانی ایمیل معتبر وارد کنید." };
   }
   const name = trimmed(body.name, 100);
   const message = (body.message ?? "").trim();
   if (message.length > 5000) {
-    return { error: "Message too long (max 5000 chars)." };
+    return { error: "متن پیام بیش از حد طولانی است (حداکثر ۵۰۰۰ کاراکتر)." };
   }
 
   if (body.type === "educator") {
     const organization = trimmed(body.organization, 200);
     const course = trimmed(body.course, 200);
     if (!organization || !course) {
-      return { error: "School or organization and course are required." };
+      return { error: "نام مدرسه یا سازمان و نام دوره الزامی است." };
     }
     const students = trimmed(body.students, 50);
     const text =
@@ -61,7 +61,7 @@ export function composeEmail(body: FeedbackPayload, referer: string): ComposeRes
   }
 
   if (!message) {
-    return { error: "Message required (max 5000 chars)." };
+    return { error: "لطفاً متن پیام را وارد کنید (حداکثر ۵۰۰۰ کاراکتر)." };
   }
   const oneLine = message.replace(/\s+/g, " ").trim();
   const subject =
