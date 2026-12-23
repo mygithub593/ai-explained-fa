@@ -18,6 +18,11 @@
   --success: #10b981;
   --warning: #f59e0b;
   --error: #ef4444;
+  --part-1-ink: #1d4ed8;
+  --part-2-ink: #6d28d9;
+  --part-3-ink: #b45309;
+  --part-4-ink: #047857;
+  --part-5-ink: #be123c;
 
   --color-background: var(--bg);
   --color-foreground: var(--fg);
@@ -47,6 +52,11 @@
   --success: #34d399;
   --warning: #fbbf24;
   --error: #f87171;
+  --part-1-ink: #93c5fd;
+  --part-2-ink: #c4b5fd;
+  --part-3-ink: #fcd34d;
+  --part-4-ink: #6ee7b7;
+  --part-5-ink: #fda4af;
 }
 
 @theme inline {

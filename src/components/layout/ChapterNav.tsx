@@ -59,7 +59,7 @@ function UpNextPart({ part, number }: { part: LearningPart; number: number }) {
         borderColor: `${part.accent}40`,
       }}
     >
-      <div className="text-xs font-semibold" style={{ color: part.ink }}>
+      <div className="text-xs font-semibold" style={{ color: part.inkText }}>
         بعدی · بخش {toPersianDigits(number)}
       </div>
       <h2 className="mt-1 text-2xl font-bold text-foreground">{part.title}</h2>
@@ -70,7 +70,7 @@ function UpNextPart({ part, number }: { part: LearningPart; number: number }) {
             key={chapter.slug}
             chapter={chapter}
             accent={part.accent}
-            ink={part.ink}
+            ink={part.inkText}
             widgetCount={getWidgetCount(chapter.slug)}
           />
         ))}
@@ -111,7 +111,7 @@ function UpNextChapter({
       <div className="flex flex-1 flex-col justify-center p-5">
         <span
           className="text-xs font-semibold text-accent-dark"
-          style={part && { color: part.ink }}
+          style={part && { color: part.inkText }}
         >
           بعدی · {label}
         </span>
@@ -123,7 +123,7 @@ function UpNextChapter({
           {chapter.description}
         </span>
         <span
-          className="mt-4 self-start rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white shadow-sm"
+          className={`mt-4 self-start rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white shadow-sm ${part ? "" : "dark:text-slate-950"}`}
           style={part && { backgroundColor: part.ink }}
         >
           ادامه ←

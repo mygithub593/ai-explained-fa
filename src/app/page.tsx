@@ -62,7 +62,7 @@ export default function HomePage() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/computation"
-            className="rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-dark"
+            className="rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-dark dark:text-slate-950"
           >
             شروع از فصل ۱
           </Link>
@@ -98,7 +98,7 @@ export default function HomePage() {
                 />
                 <div
                   className="mt-2 text-[11px] font-semibold"
-                  style={{ color: part.ink }}
+                  style={{ color: part.inkText }}
                 >
                   بخش {toPersianDigits(i + 1)} · {toPersianDigits(part.slugs.length)} فصل
                 </div>
@@ -139,7 +139,7 @@ export default function HomePage() {
               <div className="mb-5 max-w-2xl pt-1 sm:pt-2">
                 <div
                   className="text-xs font-semibold"
-                  style={{ color: part.ink }}
+                  style={{ color: part.inkText }}
                 >
                   بخش {toPersianDigits(i + 1)}
                 </div>
@@ -157,7 +157,7 @@ export default function HomePage() {
                       key={slug}
                       chapter={chapter}
                       accent={part.accent}
-                      ink={part.ink}
+                      ink={part.inkText}
                       widgetCount={getWidgetCount(slug)}
                     />
                   );

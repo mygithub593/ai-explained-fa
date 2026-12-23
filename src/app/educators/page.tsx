@@ -85,7 +85,7 @@ export default function EducatorsPage() {
               <div className="h-1.5 w-12 rounded-full" style={{ backgroundColor: part.accent }} />
               <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 className="text-lg font-semibold text-foreground">
-                  <span style={{ color: part.ink }}>
+                  <span style={{ color: part.inkText }}>
                     بخش {(i + 1).toLocaleString("fa-IR")}:
                   </span>{" "}
                   {part.title}

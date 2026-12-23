@@ -38,7 +38,7 @@ export function ChapterCard({
           {chapter.polishing && (
             <span
               title="این فصل همچنان در حال ویرایش و ساده‌سازی بیشتر است."
-              className="inline-flex items-center rounded-full bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-200 ring-1 ring-inset ring-amber-200"
+              className="inline-flex items-center rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200 dark:bg-amber-950/40 dark:text-amber-200 dark:ring-amber-800"
             >
               در حال ویرایش
             </span>
@@ -63,7 +63,7 @@ function WidgetBadge({ count }: { count: number }) {
           cx={10}
           cy={4}
           r={2}
-          fill="white"
+          fill="var(--color-surface)"
           stroke="currentColor"
           strokeWidth={1.5}
         />
@@ -71,7 +71,7 @@ function WidgetBadge({ count }: { count: number }) {
           cx={5}
           cy={12}
           r={2}
-          fill="white"
+          fill="var(--color-surface)"
           stroke="currentColor"
           strokeWidth={1.5}
         />

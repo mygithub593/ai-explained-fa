@@ -7,8 +7,10 @@ export interface LearningPart {
   promise: string;
   /** Hex colour used for this part's illustrations and accents. */
   accent: string;
-  /** A darker shade of `accent`, readable as text on a white background. */
+  /** A darker shade of `accent`, used for saturated button backgrounds with white text. */
   ink: string;
+  /** Theme-aware CSS variable readable as text on both light and dark surfaces. */
+  inkText: string;
   slugs: string[];
 }
 
@@ -18,6 +20,7 @@ export const learningPath: LearningPart[] = [
     promise: "چطور ماشینی ساخته‌شده از اعداد یاد می‌گیرد کارهایی انجام دهد که هیچ‌کس به آن نگفته است.",
     accent: "#3b82f6",
     ink: "#1d4ed8",
+    inkText: "var(--part-1-ink)",
     slugs: ["computation", "optimization", "neurons"],
   },
   {
@@ -25,6 +28,7 @@ export const learningPath: LearningPart[] = [
     promise: "واژه‌ها چطور به چیزی تبدیل می‌شوند که کامپیوتر می‌تواند با آن‌ها استدلال کند، و چرا پیش‌بینی واژه بعدی نیازمند فهمیدن است.",
     accent: "#8b5cf6",
     ink: "#6d28d9",
+    inkText: "var(--part-2-ink)",
     slugs: ["vectors", "embeddings", "next-word-prediction"],
   },
   {
@@ -32,6 +36,7 @@ export const learningPath: LearningPart[] = [
     promise: "معماری پشت همه چت‌بات‌های مدرن، ساخته‌شده از همان قطعاتی که تا اینجا یاد گرفته‌اید.",
     accent: "#f59e0b",
     ink: "#b45309",
+    inkText: "var(--part-3-ink)",
     slugs: ["attention", "positions", "transformers"],
   },
   {
@@ -39,6 +44,7 @@ export const learningPath: LearningPart[] = [
     promise: "چطور یک ماشین تکمیل‌کننده متن به دستیاری تبدیل می‌شود که گفت‌وگو و استدلال می‌کند و کارها را به سرانجام می‌رساند.",
     accent: "#10b981",
     ink: "#047857",
+    inkText: "var(--part-4-ink)",
     slugs: ["post-training", "conversations", "reasoning", "agents"],
   },
   {
@@ -46,6 +52,7 @@ export const learningPath: LearningPart[] = [
     promise: "هوش مصنوعی با جامعه پیرامونش چه می‌کند و از چه مسیرهای واقع‌بینانه‌ای ممکن است خطرآفرین شود.",
     accent: "#f43f5e",
     ink: "#be123c",
+    inkText: "var(--part-5-ink)",
     slugs: ["society", "risk"],
   },
 ];
